@@ -35,16 +35,16 @@ If you are using the TSR filter:
 
 If you are using BERT extraction, you may cite [Adapting TBXTools to automatic terminology extraction with BERT](https://ceur-ws.org/Vol-4215/paper1.pdf):
 
-```>bibtex
->@inproceedings{lopez2026adapting,
-  >title = {Adapting {{TBXTools}} to Automatic Terminology Extraction with {{BERT}}},
-  >booktitle = {Proceedings of the {{DEfinition}} and {{Term Extraction CHallenge}} ({{DETECH}} 2026)},
-  >author = {{L{\'o}pez-S{\'a}nchez}, Gonzalo and {Morales-Hurtado}, Patricia and V{\'a}zquez, Merc{\`e} and {Morales-Moreno}, Albert and Rodr{\'i}guez V{\'a}zquez, Silvia},
-  >year = {2026},
-  >volume = {4215},
-  >publisher = {CEUR Workshop Proceedings},
-  >address = {Zadar, Croacia},
-  >issn = {1613-0073},
-  >url = {https://ceur-ws.org/Vol-4215/paper1.pdf}
+```bibtex
+@inproceedings{lopez2026adapting,
+  title = {Adapting {{TBXTools}} to Automatic Terminology Extraction with {{BERT}}},
+  booktitle = {Proceedings of the {{DEfinition}} and {{Term Extraction CHallenge}} ({{DETECH}} 2026)},
+  author = {{L{\'o}pez-S{\'a}nchez}, Gonzalo and {Morales-Hurtado}, Patricia and V{\'a}zquez, Merc{\`e} and {Morales-Moreno}, Albert and Rodr{\'i}guez V{\'a}zquez, Silvia},
+  year = {2026},
+  volume = {4215},
+  publisher = {CEUR Workshop Proceedings},
+  address = {Zadar, Croacia},
+  issn = {1613-0073},
+  url = {https://ceur-ws.org/Vol-4215/paper1.pdf}
 }
 ```
