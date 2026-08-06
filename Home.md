@@ -37,7 +37,7 @@ If you are using BERT extraction, you may cite [Adapting TBXTools to automatic t
 
 - Gonzalo López-Sánchez, Patricia Morales-Hurtado, Mercè Vázquez, Albert Morales-Moreno, and Silvia Rodríguez Vázquez. 2026. Adapting TBXTools to automatic terminology extraction with BERT. In Proceedings of the DEfinition and Term Extraction CHallenge (DETECH 2026), volume 4215, Zadar, Croacia. CEUR Workshop Proceedings.
 
-```
+```bibtex
 @inproceedings{lopez2026adapting,
   title = {Adapting {{TBXTools}} to Automatic Terminology Extraction with {{BERT}}},
   booktitle = {Proceedings of the {{DEfinition}} and {{Term Extraction CHallenge}} ({{DETECH}} 2026)},
