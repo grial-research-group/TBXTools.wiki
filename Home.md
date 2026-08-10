@@ -1,8 +1,16 @@
-# What is TBXTools? 
+# What is `TBXTools`? 
 
-TBXTools is a free and open-source Python tool for automatic terminology extraction (ATE). It supports techniques and algorithms for the detection of terms in corpora, using traditional methodologies such as statistical or linguistic, as well as a more recent methodology based on BERT (Bidirectional encoder representations from transformers).
+`TBXTools` is a free and open-source Python tool for automatic terminology extraction (ATE). It supports techniques and algorithms for the detection of terms in corpora, using traditional methodologies such as statistical or linguistic, as well as a more recent methodology based on BERT (Bidirectional encoder representations from transformers).
 
-# How to cite TBXTools?
+For the moment, with `TBXTools` we can perform monolingual automatic terminology extraction with 3 different methodologies:
+
+- Statistical
+
+- Linguistic
+
+- BERT-based
+
+# How to cite `TBXTools`?
 
 If you use the tool in your research you may cite as follows:
 
