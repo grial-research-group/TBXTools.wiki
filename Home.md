@@ -1,45 +1,76 @@
 # What is TBXTools? 
 
-TBXTools is a Python class that implements a set of methods for Automatic Terminology Extraction (ATE) along with other utilities related to terminology management. (from paper)
-
-This is a new version- explain a bit the differences with the other version- ex.
-different arquitecture, more efficient, easier to use
-
-
+TBXTools is a free and open-source Python tool for automatic terminology extraction (ATE). It implements techniques and algorithms for the detection of terms in corpora, using traditional methodologies such as statistical or linguistic, as well as a more modern methodology based on BERT (Bidirectional encoder representations from transformers).
 
 # What can be done with TBXTools?
 
 With TBXTools we can easily perform:
 
--Monolingual automatic terminology extraction with 3 methodologies
+- Monolingual automatic terminology extraction with 3 methodologies
 
-Statistical terminology extraction
+  - Statistical
 
-Linguistic terminology extraction
+  - Linguistic
 
-Bert terminology extraction
+  - BERT-based
 
 # How to cite TBXTools?
 
-mejora el markdown de las citas
+If you use the tool in your research you may cite as follows:
 
-If you are using TBXTools, you may cite it as follows:
+To reference the tool in general, or if you use the statistical or linguistic methodologies, you may cite the original article [TBXTools: A Free, Fast and Flexible Tool for Automatic Terminology Extraction](https://aclanthology.org/R15-1062/):
 
-If you are using the tool:
+```bibtex
+@inproceedings{oliver-vazquez-2015-tbxtools,
+    title = "{TBXT}ools: A Free, Fast and Flexible Tool for Automatic Terminology Extraction",
+    author = "Oliver, Antoni  and
+      V{\`a}zquez, Merc{\`e}",
+    editor = "Mitkov, Ruslan  and
+      Angelova, Galia  and
+      Bontcheva, Kalina",
+    booktitle = "Proceedings of the International Conference Recent Advances in Natural Language Processing",
+    month = sep,
+    year = "2015",
+    address = "Hissar, Bulgaria",
+    publisher = "INCOMA Ltd. Shoumen, BULGARIA",
+    url = "https://aclanthology.org/R15-1062/",
+    pages = "473--479"
+}
+```
 
-- Antoni Oliver and Mercè Vàzquez. 2015. [TBXTools: A Free, Fast and Flexible Tool for Automatic Terminology Extraction](https://aclanthology.org/R15-1062/). In Proceedings of the International Conference Recent Advances in Natural Language Processing, pages 473–479, Hissar, Bulgaria. INCOMA Ltd. Shoumen, BULGARIA.
+If you use the Token Slot Recognition (TSR) filter, you may cite [TermEval 2020: Using TSR Filtering Method to Improve Automatic Term Extraction](https://aclanthology.org/2020.computerm-1.15/):
 
-If you are using the TSR filter:
+```bibtex
+@inproceedings{oliver-vazquez-2020-termeval,
+    title = "{T}erm{E}val 2020: Using {TSR} Filtering Method to Improve Automatic Term Extraction",
+    author = "Oliver, Antoni  and
+      V{\`a}zquez, Merc{\`e}",
+    editor = "Daille, B{\'e}atrice  and
+      Kageura, Kyo  and
+      Terryn, Ayla Rigouts",
+    booktitle = "Proceedings of the 6th International Workshop on Computational Terminology",
+    month = may,
+    year = "2020",
+    address = "Marseille, France",
+    publisher = "European Language Resources Association",
+    url = "https://aclanthology.org/2020.computerm-1.15/",
+    pages = "106--113",
+    language = "eng",
+    ISBN = "979-10-95546-57-3"
+}
+```
 
-- Antoni Oliver and Mercè Vàzquez. 2020. [TermEval 2020: Using TSR Filtering Method to Improve Automatic Term Extraction](https://aclanthology.org/2020.computerm-1.15/). In Proceedings of the 6th International Workshop on Computational Terminology, pages 106–113, Marseille, France. European Language Resources Association.
-
-If you are using BERT extraction, you may cite [Adapting TBXTools to automatic terminology extraction with BERT](https://ceur-ws.org/Vol-4215/paper1.pdf):
+If you use the BERT methodology, you may cite [Adapting TBXTools to automatic terminology extraction with BERT](https://ceur-ws.org/Vol-4215/paper1.pdf):
 
 ```bibtex
 @inproceedings{lopez2026adapting,
   title = {Adapting {{TBXTools}} to Automatic Terminology Extraction with {{BERT}}},
   booktitle = {Proceedings of the {{DEfinition}} and {{Term Extraction CHallenge}} ({{DETECH}} 2026)},
-  author = {{L{\'o}pez-S{\'a}nchez}, Gonzalo and {Morales-Hurtado}, Patricia and V{\'a}zquez, Merc{\`e} and {Morales-Moreno}, Albert and Rodr{\'i}guez V{\'a}zquez, Silvia},
+  author = {{L{\'o}pez-S{\'a}nchez}, Gonzalo and 
+    {Morales-Hurtado}, Patricia and 
+    V{\'a}zquez, Merc{\`e} and 
+    {Morales-Moreno}, Albert and 
+    Rodr{\'i}guez V{\'a}zquez, Silvia},
   year = {2026},
   volume = {4215},
   publisher = {CEUR Workshop Proceedings},
