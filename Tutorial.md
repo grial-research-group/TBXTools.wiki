@@ -1,6 +1,6 @@
 This tutorial showcases in detail all the functionalities implemented in `TBXTools`. For a short introduction you can check [Getting started](https://github.com/gon-zalo/TBXTools/wiki/Getting-started).
 
-The tutorial is primarily divided in three sections, each for one of the classes that users need to interact with, and a *Datasets* section that goes over the `datasets` module. The `Extractor` and `Methodology` classes go hand in hand, whereas `Results` handles the postprocessing of candidate terms once the extraction has been executed.
+The tutorial is divided in four sections, each for one of the classes that users need to interact with, and a *Datasets* section that goes over the `datasets` module. The `Extractor` and `Methodology` classes go hand in hand, whereas `Results` handles the postprocessing of candidate terms once the extraction has been executed.
 
 **Code example using the statistical methodology:**
 ```python
@@ -19,7 +19,7 @@ extractor = Extractor(
 results = extractor.extract()
 ```
 
-Table of contents:
+**Table of contents:**
 
 - [Extractor](https://github.com/gon-zalo/TBXTools/wiki/Extractor)
 - [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology)
@@ -28,6 +28,8 @@ Table of contents:
     - [BERT-based](https://github.com/gon-zalo/TBXTools/wiki/Methodology#bert-based-extraction)
 - [Results](https://github.com/gon-zalo/TBXTools/wiki/Results)
 - [Datasets](https://github.com/gon-zalo/TBXTools/wiki/Datasets)
+
+---
 
 > ### Data  
 > To ensure full reproducibility, all code snippets, frequency counts, and step-by-step postprocessing output logs shown throughout the tutorial are generated using a a mental health corpus compiled from the Wikipedia [Mental health](https://en.wikipedia.org/wiki/Category:Mental_health) category, and a external list of terms compiled from [IATE](https://iate.europa.eu/home), from the *health* domain.
