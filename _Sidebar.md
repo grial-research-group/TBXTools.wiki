@@ -1,11 +1,11 @@
 ### **Navigation**
 * [[Home]]
-* [[Getting Started]]
+* [[2.-Getting-started]]
 
 ***
 
 ### **Documentation**
-* **User Guides**
+* **Tutorial**
   * [[Installation Guide]]
   * [[Configuration]]
   * [[User Roles & Permissions]]
