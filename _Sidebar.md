@@ -1,8 +1,22 @@
-Sidebar test
+### **Navigation**
+* [[Home]]
+* [[Getting Started]]
 
-1. What is TBXTools?
+***
 
-2. Tutorial
-    1. Extractor
-    2. Methodology
-    3. Results
+### **Documentation**
+* **User Guides**
+  * [[Installation Guide]]
+  * [[Configuration]]
+  * [[User Roles & Permissions]]
+* **Developer Docs**
+  * [[API Reference]]
+  * [[Database Schema]]
+  * [[Contributing Guidelines]]
+
+***
+
+### **Resources**
+* [Project Repository](https://github.com/username/repository)
+* [Issue Tracker](https://github.com/username/repository/issues)
+* [Release Notes](https://github.com/username/repository/releases)
