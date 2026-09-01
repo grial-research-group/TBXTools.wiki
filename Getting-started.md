@@ -1,4 +1,4 @@
-`TBXTools` is designed for simplicity and is centered around two primary Python classes: an `Extractor` class and a `Methodology` class. Users need to initialize and configure both objects. Once that is done, the term extraction can be run using `extract()`. What follows is a short guide that illustrates the basic functionality of the tool. For a more in-depth guide that showcases everything in much more detail, please refer to the Tutorial (work in progress).
+`TBXTools` is designed for simplicity and is centered around two primary Python classes: an `Extractor` class and a `Methodology` class. Users need to initialize and configure both objects. Once that is done, the term extraction can be run using `extract()`. What follows is a short guide that illustrates the basic functionality of the tool. For a more in-depth guide that showcases everything in much more detail, please refer to the [Tutorial]([Results](https://github.com/gon-zalo/TBXTools/wiki/Tutorial)).
 
 # Extracting candidate terms
 
@@ -101,7 +101,7 @@ To improve our list candidate terms, we can make use of postprocessing methods s
 - `regex_exclusion()`: Removes candidate terms that match strings or regular expressions.
 - `nest_normalization()`: Normalizes candidate term frequencies by accounting for nested subterms. It reduces the frequency of terms that appear inside longer candidate terms.
 
-> For more information about other postprocessing methods, you may take a look at the *Results* section in the Tutorial.
+> For more information about other postprocessing methods, you may take a look at the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
 
 ## Regex exclusion
 Let's filter out some unwanted bigram candidates with the first method. Before that, let's inspect the top bigrams and their frequencies. We can do this by setting `n=2` and `verbose=True`:
@@ -173,7 +173,7 @@ adverse effects, 2, 33
 atypical antipsychotics, 2, 32
 ```
 
->Note that `regex_exclusion()` allows the use of any type of regular expression, not just simple strings. Regular expressions are very flexible and powerful. You can read more about the behaviour of this method and its modes in the *Results* section in the Tutorial.
+>Note that `regex_exclusion()` allows the use of any type of regular expression, not just simple strings. Regular expressions are very flexible and powerful. You can read more about the behaviour of this method and its modes in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
 
 ## Nested frequency normalization
 Now lets try the second method. Again, before that let's take a look at the top trigrams now, this time at the top 10 only by setting `limit=10`:
@@ -237,7 +237,7 @@ cognitive behavioral therapy, 3, 15
 ```
 We can see both *depressive disorder* and *major depressive* disappeared from the top 10 bigrams, since their saw their respective frequencies reduced.
 
->For more information about the behaviour of `nest_normalization()` and the argument `percent` you can read the *Results* section in the Tutorial.
+>For more information about the behaviour of `nest_normalization()` and the argument `percent` you can read the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
 
 # Saving candidate terms
 
@@ -265,4 +265,4 @@ Once we have finished postprocessing, we may save the list of candidates to disk
 |alcohol dependence|2|frequency|36|
 |adverse effects|2|frequency|33|
 
-> Results can be saved in multiple configurations. For more information, check the *Results* section in the Tutorial.
+> Results can be saved in multiple configurations. For more information, check the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.

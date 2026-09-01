@@ -1,6 +1,6 @@
-This tutorial showcases in detail all the functionalities implemented in `TBXTools`. For a short introduction you can check [2. Getting started](https://github.com/gon-zalo/TBXTools/wiki/2.-Getting-started).
+This tutorial showcases in detail all the functionalities implemented in `TBXTools`. For a short introduction you can check [Getting started](https://github.com/gon-zalo/TBXTools/wiki/Getting-started).
 
-The tutorial is primarily divided in three sections, each for one of the classes that users need to interact with:
+The tutorial is primarily divided in three sections, each for one of the classes that users need to interact with, and a *Datasets* section that goes over the `datasets` module :
 
 1. [Extractor](https://github.com/gon-zalo/TBXTools/wiki/Extractor)
 2. [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology)
@@ -8,8 +8,6 @@ The tutorial is primarily divided in three sections, each for one of the classes
 4. [Datasets](https://github.com/gon-zalo/TBXTools/wiki/Datasets)
 
 The `Extractor` and `Methodology` classes go hand in hand, whereas `Results` handles the postprocessing of candidate terms once the extraction has been executed.
-
-`Extractor` is the main class users interact with and needs to be imported directly from the root package. A `Methodology` object needs to be imported from the `methodology` module and passed to the `Extractor`. Currently, `TBXTools` supports the following methodologies: statistical (`StatisticalMethodology`), linguistic (`LinguisticMethodology`), and BERT-based (`BertMethodology`).
 
 > **Data**
 >  
