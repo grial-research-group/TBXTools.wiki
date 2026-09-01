@@ -528,3 +528,5 @@ extractor = Extractor(
 
 results = extractor.extract()
 ```
+
+Next section: [Results](https://github.com/gon-zalo/TBXTools/wiki/Results)

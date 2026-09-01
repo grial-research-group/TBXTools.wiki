@@ -3,11 +3,15 @@ The `extract()` method generates a `Results` object. This object stores all the 
 # Inspecting the data
 
 
-1. `summary()`:
+## Visualize a summary of the data:
 
-aaaa
+The method `summary()`
 
-2. `print_candidates()`: displays in the terminal a formatted list of the top extracted candidate terms.
+
+## Visualize the top candidate terms
+
+
+The method `print_candidates()` displays in the terminal a formatted list of the top extracted candidate terms.
 
 ```python
 results.print_candidates(limit=20, n=2, verbose=True)
@@ -292,117 +296,179 @@ During execution, candidate terms are evaluated in descending order of frequency
 
 Let's go over the three filtering modes implemented in the `tsr()` method:
 
-1. **Flexible Filtering**
+### Flexible Filtering
 
-    Using this mode, a candidate term is accepted as long as at least one of its tokens is present in the corresponding positional stack (FTS, MTS, or LTS).
+Using this mode, a candidate term is accepted as long as at least one of its tokens is present in the corresponding positional stack (FTS, MTS, or LTS).
 
-    ```python
-    results.tsr(tsr_terms="tsr-terms.txt", mode="flexible", max_iterations=10)
-    ```
+```python
+results.tsr(tsr_terms="tsr-terms.txt", mode="flexible", max_iterations=10)
+```
 
-    * **Iteration 1: Evaluating Raw Candidates**
+* **Iteration 1: Evaluating Raw Candidates**
 
-        >Note: To keep this explanation concise, the debug output below displays only a representative selection of evaluated candidates rather than all 28 items.
+    >Note: To keep this explanation concise, the debug output below displays only a representative selection of evaluated candidates rather than all 28 items.
 
-        ```
-        ------------ ITERATION 1 ------------
-
-        [ACCEPTED]  Candidate: 'bipolar disorder'
-                    Match Detail: 
-                    FIRST: 'bipolar' [OK] 
-                    LAST: 'disorder' [OK] 
-
-        [ACCEPTED] Candidate: 'mental disorders'
-                Match Detail: 
-                FIRST: 'mental' [OK] 
-                LAST: 'disorders' [FAIL]
-        
-        [REJECTED] Candidate: 'university press'
-                Match Detail: 
-                FIRST: 'unites' [FAIL] 
-                LAST: 'states' [FAIL]
-
-        [ACCEPTED]  Candidate: 'et al'
-                    Match Detail: 
-                    FIRST: 'et' [FAIL] 
-                    LAST: 'al' [FAIL]
-        ```
-        The decisions made during Iteration 1 rely directly on matching candidate tokens against our initial [positional stacks](#positional-stacks).
-
-        For example, *university press* is rejected because *university* is not present in the First Tokens Stack and *press* is not in the Last Tokens Stack. Conversely, *mental disorders* is accepted because *mental* exists in the First Tokens Stack; in Flexible mode, a candidate needs only a single token matching its corresponding positional slot to be approved.
-
-        ```
-        --> ITERATION 1 SUMMARY:
-        • Candidates accepted in this iteration: 10
-
-        • Newly learned tokens:
-        - First:  ['alcohol', 'depressive']
-        - Last:   ['health', 'disorders', 'illness' , 'depressive', 'episodes']
-
-        • Continue to next iteration? -> True
-        ```
-    * **Iteration 2: Re-evaluating Rejected Candidates with Expanded Stacks**
-
-        In Iteration 2, the algorithm attempts to evaluate the remaining candidates:
-
-        <a id="below"></a>
-        ```
-        ------------ ITERATION 2 ------------
-        [REJECTED] Candidate: 'united states'
-                Match Detail: 
-                FIRST: 'united' [FAIL] 
-                LAST: 'states' [FAIL]
-
-        [REJECTED] Candidate: 'nervous system'
-                Match Detail: 
-                FIRST: 'nervous' [FAIL] 
-                LAST: 'system' [FAIL]
-        ```
-
-        ```
-        --> ITERATION 2 SUMMARY:
-        • Candidates accepted in this iteration: 0
-        • Newly learned tokens: First=[] | Middle=[] | Last=[]
-        • Continue to next iteration? -> False
-        ```
-
-        Since no new candidates were accepted and no new tokens were learned, the loop terminates.
-
-        **Final Retained Candidates (10 promoted)**:
-
-        <a id="flexible-output"></a>
-        ```
-        term, n, frequency
-        bipolar disorder, 2, 270
-        mental health, 22, 144
-        mental disorders, 2, 118
-        mental illness, 2, 103
-        mental disorder, 2, 76
-        major depressive, 2, 64
-        alcohol use, 2, 63
-        depressive disorder, 2, 54
-        major depression, 2, 43
-        depressive episodes, 2, 36
-        ```
-
-        At the end of this process, the flexible TSR filter successfully promoted 10 high-confidence candidates out of the initial 20. 
-        The filtered list now consists entirely of domain-specific terms. High-frequency but off-topic terms, such as *"new york"* (107), *"united states"* (140), *"jacques lacan"* (40), and *"et al"* (36), were successfully excluded.
-        By filtering out generic terms, TSR ensures that only terms relevant to the target domain (*Mental Disorders*) are retained. This reduction makes it easier and faster for a domain specialist to perform final manual validation.
-
-2. **Strict Filtering**
-
-    In strict mode, partial matching is not permitted: a term candidate is retained only if all of its constituent tokens match their corresponding positional stacks (FTS, MTS, and LTS).
-
-    ```python
-    results.tsr(tsr_terms="tsr-terms.txt", type="strict", max_iterations=10)
-    ```
-
-    Because every token in an accepted candidate must already exist in the initial reference stacks, no new tokens are ever learned. Consequently, the vocabulary cannot expand recursively across iterations. Using our small 18-term seed list on the candidate batch reveals how strict filtering behaves:
     ```
     ------------ ITERATION 1 ------------
+
+    [ACCEPTED]  Candidate: 'bipolar disorder'
+                Match Detail: 
+                FIRST: 'bipolar' [OK] 
+                LAST: 'disorder' [OK] 
+
+    [ACCEPTED] Candidate: 'mental disorders'
+            Match Detail: 
+            FIRST: 'mental' [OK] 
+            LAST: 'disorders' [FAIL]
+    
+    [REJECTED] Candidate: 'university press'
+            Match Detail: 
+            FIRST: 'unites' [FAIL] 
+            LAST: 'states' [FAIL]
+
+    [ACCEPTED]  Candidate: 'et al'
+                Match Detail: 
+                FIRST: 'et' [FAIL] 
+                LAST: 'al' [FAIL]
+    ```
+    The decisions made during Iteration 1 rely directly on matching candidate tokens against our initial [positional stacks](#positional-stacks).
+
+    For example, *university press* is rejected because *university* is not present in the First Tokens Stack and *press* is not in the Last Tokens Stack. Conversely, *mental disorders* is accepted because *mental* exists in the First Tokens Stack; in Flexible mode, a candidate needs only a single token matching its corresponding positional slot to be approved.
+
+    ```
+    --> ITERATION 1 SUMMARY:
+    • Candidates accepted in this iteration: 10
+
+    • Newly learned tokens:
+    - First:  ['alcohol', 'depressive']
+    - Last:   ['health', 'disorders', 'illness' , 'depressive', 'episodes']
+
+    • Continue to next iteration? -> True
+    ```
+* **Iteration 2: Re-evaluating Rejected Candidates with Expanded Stacks**
+
+    In Iteration 2, the algorithm attempts to evaluate the remaining candidates:
+
+    <a id="below"></a>
+    ```
+    ------------ ITERATION 2 ------------
+    [REJECTED] Candidate: 'united states'
+            Match Detail: 
+            FIRST: 'united' [FAIL] 
+            LAST: 'states' [FAIL]
+
+    [REJECTED] Candidate: 'nervous system'
+            Match Detail: 
+            FIRST: 'nervous' [FAIL] 
+            LAST: 'system' [FAIL]
+    ```
+
+    ```
+    --> ITERATION 2 SUMMARY:
+    • Candidates accepted in this iteration: 0
+    • Newly learned tokens: First=[] | Middle=[] | Last=[]
+    • Continue to next iteration? -> False
+    ```
+
+    Since no new candidates were accepted and no new tokens were learned, the loop terminates.
+
+    **Final Retained Candidates (10 promoted)**:
+
+    <a id="flexible-output"></a>
+    ```
+    term, n, frequency
+    bipolar disorder, 2, 270
+    mental health, 22, 144
+    mental disorders, 2, 118
+    mental illness, 2, 103
+    mental disorder, 2, 76
+    major depressive, 2, 64
+    alcohol use, 2, 63
+    depressive disorder, 2, 54
+    major depression, 2, 43
+    depressive episodes, 2, 36
+    ```
+
+    At the end of this process, the flexible TSR filter successfully promoted 10 high-confidence candidates out of the initial 20. 
+    The filtered list now consists entirely of domain-specific terms. High-frequency but off-topic terms, such as *"new york"* (107), *"united states"* (140), *"jacques lacan"* (40), and *"et al"* (36), were successfully excluded.
+    By filtering out generic terms, TSR ensures that only terms relevant to the target domain (*Mental Disorders*) are retained. This reduction makes it easier and faster for a domain specialist to perform final manual validation.
+
+### Strict Filtering
+
+In strict mode, partial matching is not permitted: a term candidate is retained only if all of its constituent tokens match their corresponding positional stacks (FTS, MTS, and LTS).
+
+```python
+results.tsr(tsr_terms="tsr-terms.txt", type="strict", max_iterations=10)
+```
+
+Because every token in an accepted candidate must already exist in the initial reference stacks, no new tokens are ever learned. Consequently, the vocabulary cannot expand recursively across iterations. Using our small 18-term seed list on the candidate batch reveals how strict filtering behaves:
+```
+------------ ITERATION 1 ------------
+[ACCEPTED] Candidate: 'bipolar disorder'
+        Match Detail: 
+        FIRST: 'bipolar' [OK] 
+        LAST: 'disorder' [OK]
+
+[REJECTED] Candidate: 'mental health'
+        Match Detail: 
+        FIRST: 'mental' [OK] 
+        LAST: 'health' [FAIL]
+
+[REJECTED] Candidate: 'mental disorders'
+        Match Detail: 
+        FIRST: 'mental' [FAIL]
+        LAST: 'disorders' [FAIL]
+
+--> ITERATION 1 SUMMARY:
+• Candidates accepted in this iteration: 3
+• Newly learned tokens: First=[] | Middle=[] | Last=[]
+• Continue to next iteration? -> True
+```
+Notice the key difference from the ``flexible`` mode:
+
+* *bipolar disorder* [ACCEPTED]: Both *bipolar* (FTS) and *disorder* (LTS) are present in the initial reference stacks, satisfying the strict condition.
+
+* *mental health* [REJECTED]: While *mental* exists in FTS, *health* is not present in the initial LTS. In Flexible mode, this candidate was accepted because a single matching token was sufficient. In Strict mode, it fails completely.
+
+```
+------------ ITERATION 2 ------------
+--> ITERATION 2 SUMMARY:
+• Candidates accepted in this iteration: 0
+• Newly learned tokens: First=[] | Middle=[] | Last=[]
+• Continue to next iteration? -> False
+```
+Because Iteration 1 learned zero new tokens, Iteration 2 finds no new matches and the process halts immediately.
+
+```
+Candidate terms (n = 2):
+term, n, frequency
+bipolar disorder, 2, 270
+mental disorder, 2, 76
+major depression, 2, 43
+```
+
+In our small demonstration, ``strict`` mode retained only 3 candidate out of 20 because we intentionally used a minimal 18-term seed file. However, when analyzing large corpora with comprehensive terminological databases ``strict`` mode provides high precision. When applied to the full dataset used throughout this wiki, ``strict`` TSR filtering reduced the raw extraction from 6,031 candidates down to 2,599 high-precision terms.
+
+### Combined Filtering
+
+```python
+results.tsr(tsr_terms="tsr-terms.txt", type="combined", max_iterations=10)
+```
+
+Combined TSR filtering is a hybrid approach designed to balance precision and recall.
+
+Instead of choosing between a strict or flexible strategy, the algorithm splits the execution into two phases:
+
+* First Pass (Strict Mode): Runs a strict evaluation to extract only candidate terms that perfectly match all positional slots. This ensures that top-ranked terms have maximum precision.
+
+    **Iteration 1: Strict Mode**
+
+
+    ```
+    ------------ ITERATION 1 (Strict) ------------
     [ACCEPTED] Candidate: 'bipolar disorder'
             Match Detail: 
-            FIRST: 'bipolar' [OK] 
+            FIRST: 'mental' [OK] 
             LAST: 'disorder' [OK]
 
     [REJECTED] Candidate: 'mental health'
@@ -410,134 +476,138 @@ Let's go over the three filtering modes implemented in the `tsr()` method:
             FIRST: 'mental' [OK] 
             LAST: 'health' [FAIL]
 
-    [REJECTED] Candidate: 'mental disorders'
-            Match Detail: 
-            FIRST: 'mental' [FAIL]
-            LAST: 'disorders' [FAIL]
-
     --> ITERATION 1 SUMMARY:
     • Candidates accepted in this iteration: 3
     • Newly learned tokens: First=[] | Middle=[] | Last=[]
     • Continue to next iteration? -> True
     ```
-    Notice the key difference from the ``flexible`` mode:
 
-    * *bipolar disorder* [ACCEPTED]: Both *bipolar* (FTS) and *disorder* (LTS) are present in the initial reference stacks, satisfying the strict condition.
 
-    * *mental health* [REJECTED]: While *mental* exists in FTS, *health* is not present in the initial LTS. In Flexible mode, this candidate was accepted because a single matching token was sufficient. In Strict mode, it fails completely.
+* Subsequent Passes (Flexible mode): Switches to flexible mode, accepting candidates with at least one token match. This triggers iterative token learning to expand coverage and capture a broader set of valid terminology.
+
+
+    **Iteration 2: Transition to Flexible Mode**
 
     ```
-    ------------ ITERATION 2 ------------
+    ------------ ITERATION 2 (Flexible) ------------
+    [ACCEPTED] Candidate: 'mental health'
+            Match Detail: 
+            FIRST: 'mental' [OK] 
+            LAST: 'health' [FAIL]
+    ```
+
+    As seen previously, *"mental health"* was rejected in Pass 1 because strict mode required all tokens to match; it is now accepted in flexible mode because a single matching token in the right position (in this case, *"mental"*) is sufficient to promote a candidate term.
+
+    ```
     --> ITERATION 2 SUMMARY:
-    • Candidates accepted in this iteration: 0
-    • Newly learned tokens: First=[] | Middle=[] | Last=[]
-    • Continue to next iteration? -> False
-    ```
-    Because Iteration 1 learned zero new tokens, Iteration 2 finds no new matches and the process halts immediately.
-
-    ```
-    Candidate terms (n = 2):
-    term, n, frequency
-    bipolar disorder, 2, 270
-    mental disorder, 2, 76
-    major depression, 2, 43
+    • Candidates accepted in this iteration: 7
+    • Newly learned tokens:
+        - First: ['alcohol', 'depressive']
+        - Middle: []
+        - Last: ['health', 'disorders', 'illness', 'depressive', 'episodes']
+    • Continue to next iteration? -> True
     ```
 
-    In our small demonstration, ``strict`` mode retained only 3 candidate out of 20 because we intentionally used a minimal 18-term seed file. However, when analyzing large corpora with comprehensive terminological databases ``strict`` mode provides high precision. When applied to the full dataset used throughout this wiki, ``strict`` TSR filtering reduced the raw extraction from 6,031 candidates down to 2,599 high-precision terms.
+**Following Iterations: Re-evaluation & Convergence**
 
-3. **Combined Filtering**
+With newly learned tokens added to the stacks, the remaining candidates are re-evaluated in descending frequency order until no new tokens are discovered. The output yields 10 retained candidates (matching flexible mode's total volume), but ensures top-ranked strict terms are prioritized at the top of the list.
 
-    ```python
-    results.tsr(tsr_terms="tsr-terms.txt", type="combined", max_iterations=10)
-    ```
+```
+Candidate terms (n = 2):
+term, n, frequency
+bipolar disorder, 2, 270
+mental disorder, 2, 76
+major depression, 2, 43
+mental health, 2, 144
+mental disorders, 2, 118
+mental illness, 2, 103
+major depressive, 2, 43
+alcohol use, 2, 63
+depressive disorder, 2, 54
+depressive episodes, 2, 36
+```
 
-    Combined TSR filtering is a hybrid approach designed to balance precision and recall.
+**Why Use Combined TSR Filtering?**
 
-    Instead of choosing between a strict or flexible strategy, the algorithm splits the execution into two phases:
+Strict filtering provides high precision by enforcing exact pattern alignment, whereas flexible filtering maximizes recall by capturing a larger volume of candidates. Combined TSR filtering offers the best of both worlds by running strict filtering first, then using flexible filtering to expand the search.
 
-    * First Pass (Strict Mode): Runs a strict evaluation to extract only candidate terms that perfectly match all positional slots. This ensures that top-ranked terms have maximum precision.
+The key advantage of this strategy lies in candidate ranking. By running strict filtering first, high-precision terms that match the seed structure completely are guaranteed to be prioritized at the head of the output list before broader terms enter during the flexible phase.
 
-        **Iteration 1: Strict Mode**
-
-
-        ```
-        ------------ ITERATION 1 (Strict) ------------
-        [ACCEPTED] Candidate: 'bipolar disorder'
-                Match Detail: 
-                FIRST: 'mental' [OK] 
-                LAST: 'disorder' [OK]
-
-        [REJECTED] Candidate: 'mental health'
-                Match Detail: 
-                FIRST: 'mental' [OK] 
-                LAST: 'health' [FAIL]
-
-        --> ITERATION 1 SUMMARY:
-        • Candidates accepted in this iteration: 3
-        • Newly learned tokens: First=[] | Middle=[] | Last=[]
-        • Continue to next iteration? -> True
-        ```
-
-
-    * Subsequent Passes (Flexible mode): Switches to flexible mode, accepting candidates with at least one token match. This triggers iterative token learning to expand coverage and capture a broader set of valid terminology.
-
-
-        **Iteration 2: Transition to Flexible Mode**
-
-        ```
-        ------------ ITERATION 2 (Flexible) ------------
-        [ACCEPTED] Candidate: 'mental health'
-                Match Detail: 
-                FIRST: 'mental' [OK] 
-                LAST: 'health' [FAIL]
-        ```
-
-        As seen previously, *"mental health"* was rejected in Pass 1 because strict mode required all tokens to match; it is now accepted in flexible mode because a single matching token in the right position (in this case, *"mental"*) is sufficient to promote a candidate term.
-
-        ```
-        --> ITERATION 2 SUMMARY:
-        • Candidates accepted in this iteration: 7
-        • Newly learned tokens:
-            - First: ['alcohol', 'depressive']
-            - Middle: []
-            - Last: ['health', 'disorders', 'illness', 'depressive', 'episodes']
-        • Continue to next iteration? -> True
-        ```
-
-    **Following Iterations: Re-evaluation & Convergence**
-
-    With newly learned tokens added to the stacks, the remaining candidates are re-evaluated in descending frequency order until no new tokens are discovered. The output yields 10 retained candidates (matching flexible mode's total volume), but ensures top-ranked strict terms are prioritized at the top of the list.
-
-    ```
-    Candidate terms (n = 2):
-    term, n, frequency
-    bipolar disorder, 2, 270
-    mental disorder, 2, 76
-    major depression, 2, 43
-    mental health, 2, 144
-    mental disorders, 2, 118
-    mental illness, 2, 103
-    major depressive, 2, 43
-    alcohol use, 2, 63
-    depressive disorder, 2, 54
-    depressive episodes, 2, 36
-    ```
-
-    **Why Use Combined TSR Filtering?**
-
-    Strict filtering provides high precision by enforcing exact pattern alignment, whereas flexible filtering maximizes recall by capturing a larger volume of candidates. Combined TSR filtering offers the best of both worlds by running strict filtering first, then using flexible filtering to expand the search.
-
-    The key advantage of this strategy lies in candidate ranking. By running strict filtering first, high-precision terms that match the seed structure completely are guaranteed to be prioritized at the head of the output list before broader terms enter during the flexible phase.
-
-    >On small sample datasets like the one used in this tutorial, the ranking impact may appear subtle, but on larger corpora, prioritizing strict terms significantly improves top-tier precision.
+>On small sample datasets like the one used in this tutorial, the ranking impact may appear subtle, but on larger corpora, prioritizing strict terms significantly improves top-tier precision.
 
 ## Declension normalization
-
+.
 
 ## Saving candidate terms to disk
-```python
-results.save_candidates("candidates.txt")
-```
-Candidates can be saved in .txt, .csv, and .xlsx changing the file extension.
 
-Results can also  be inspected at any time with the following methods, depending on the methodology:
+The method `save_candidates()` allows saving the candidate terms to disk.
+
+**Parameters**
+
+- `path`: path of the file to be saved. An extension can be passed to this argument to choose one of the supported ones: CSV, TXT, XLSX and JSONL. Defaults to .txt if no extension is detected.
+- `only_candidates`: exports only candidate terms, without n, and frequency,
+- `by`: exports the data by segment or segment id by passing  `"segment"` or `"id"` respectively. If `"segment"`, data is exported containing segment id, segment, and candidate terms extracted from it. If `"id"`, the segment is omitted. Useful to inspect in detail which segments contain which terms.
+- `explode`: exports each candidate term in its own row, replicating id and/or segment accordingly. Only works if `by` is being used.
+
+By default, candidate terms are saved in a tabular format, containing four columns: candidate, n, measure, and value.
+```python
+results.save_candidates("candidates")
+```
+
+If no arguments are passed, the file looks like this by default (we are only showing the top 20 candidate terms, in reality all extracted terms are exported):
+
+```
+candidate	n	measure	value
+bipolar disorder	2	frequency	270
+mental health	2	frequency	144
+united states	2	frequency	140
+mental disorders	2	frequency	118
+new york	2	frequency	107
+mental illness	2	frequency	103
+golden rule	2	frequency	83
+mental disorder	2	frequency	76
+major depressive	2	frequency	64
+alcohol use	2	frequency	63
+nervous system	2	frequency	54
+depressive disorder	2	frequency	54
+people with bipolar	3	frequency	48
+major depression	2	frequency	43
+jacques lacan	2	frequency	40
+major depressive disorder	3	frequency	40
+bipolar i disorder	3	frequency	40
+insanity defense	2	frequency	38
+wernicke's aphasia	2	frequency	37
+```
+
+If we want to inspect in detail the segments, we may use the `by` argument. We will also save it to JSONL:
+```python
+results.save_candidates(path="candidates.jsonl", by="segment")
+```
+The first five segments of the file look like this:
+```
+{"id":0,"segment":"In some cases such behaviors are hypothesized to be equivalent to symptoms associated with psychiatric disorders in humans such as depression, anxiety disorders, eating disorders and post-traumatic stress disorder.","candidates":["psychiatric disorders","anxiety disorder","stress disorder","post-traumatic stress","post-traumatic stress disorder","anxiety disorders","eating disorders","symptoms associated","psychiatric disorder","associated with psychiatric","eating disorder"]}
+{"id":1,"segment":"In fact, catatonia was a subtype of schizophrenia as recently as the DSM-III, and was not revised to be able to be applied to mood disorders until 1994 with the release of the DSM-IV.","candidates":["mood disorders","mood disorder"]}
+{"id":3,"segment":"+Wernicke's Aphasia Symptom ChecklistSymptomPatients with Wernicke's AphasiaComprehension of spoken materialImpaired (can range from mild to severe)Segmental phonologyImpaired (phonemic paraphasia, neologisms, jargon)Word selectionImpaired (semantic paraphasia, empty speech)Word semanticsNormalFluency (production of speech)Normal or overly fluent (logorrhea)Production of writingNormalUse of function wordsNormalGrammaticalityNormal or mildly impaired (paragrammatism)Repetition of what others sayImpairedControversial proficiencyNormalConcern about impairmentLittle to noneConcern about errors in languageLittle to noneShort-term retention and recall of verbal materialsImpaired","candidates":["range from mild","phonemic paraphasia"]}
+{"id":5,"segment":"The anterior region of Broca's area is involved in semantic processing, while the posterior region involves phonological processing (Bohsali, 2015).","candidates":["semantic processing","phonological processing"]}
+{"id":10,"segment":"Alcohol is addictive, and heavy long-term use results in many negative health and social consequences.","candidates":["long-term use","heavy long-term","heavy long-term use"]}
+```
+If we do not want to include the segments, we may just export the segment ID:
+
+```python
+results.save_candidates(path="candidates.csv", by="id", explode=True)
+```
+The resulting file looks like this (we are only showing the candidate terms extracted from the first segment):
+```
+id,candidates
+0,psychiatric disorders
+0,anxiety disorder
+0,stress disorder
+0,post-traumatic stress
+0,post-traumatic stress disorder
+0,anxiety disorders
+0,eating disorders
+0,symptoms associated
+0,psychiatric disorder
+0,associated with psychiatric
+0,eating disorder
+```

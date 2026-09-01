@@ -17,4 +17,4 @@ The available methods of the class are:
 - `add_inner_stopwords()`: updates the list of inner stopwords in the project. It works like the previous method.
 - `extract()`: runs the automatic terminology extraction process. This is the main method of the class. It returns a `Results` object that can be interacted with for inspecting, and postprocessing of candidate terms. You can read more about it in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
 
-Next section: [Methodology](#https://github.com/gon-zalo/TBXTools/wiki/Methodology)
+Next section: [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology)
