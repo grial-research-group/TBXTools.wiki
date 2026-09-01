@@ -247,12 +247,12 @@ From our initial list of [TSR terms](#tsr-terms) we will obtain the following st
 <a id="positional-stacks"></a>
 
 ```
-[DEBUG] Extracting components from 18 reference tsr_terms...
+[DEBUG] Extracting components from 15 reference tsr_terms...
 
 [DEBUG] Initial TSR Vocabulary:
-  • First (15): ['american', 'bipolar', 'control', 'health', 'latin', 'major', 'mental', 'mood', 'neurodevelopmental', 'psychiatric', 'psychotic', 'risk', 'sleep', 'substance', 'use']
-  • Middle (2): ['american', 'health']
-  • Last (10): ['apnea', 'community', 'depression', 'diagnosis', 'disorder', 'factor', 'problem', 'professional', 'service', 'use']
+  • First (15): ['bipolar', 'control', 'health', 'major', 'mental', 'mood', 'neurodevelopmental', 'psychiatric', 'psychotic', 'risk', 'sleep', 'substance']
+  • Middle (2): ['health']
+  • Last (10): ['apnea', 'depression', 'diagnosis', 'disorder', 'factor', 'problem', 'professional', 'service', 'use']
 ```
 
 Once the initial positional stacks are populated, the TSR method evaluates each candidate term based on its constituent tokens. 
@@ -308,6 +308,100 @@ results.tsr(tsr_terms="tsr-terms.txt", mode="flexible", max_iterations=10)
 
     >Note: To keep this explanation concise, the debug output below displays only a representative selection of evaluated candidates rather than all 28 items.
 
+        ```
+        ------------ ITERATION 1 ------------
+
+        [ACCEPTED]  Candidate: 'bipolar disorder'
+                    Match Detail: 
+                    FIRST: 'bipolar' [OK] 
+                    LAST: 'disorder' [OK] 
+
+        [ACCEPTED]  Candidate: 'mental disorders'
+                    Match Detail: 
+                    FIRST: 'mental' [OK] 
+                    LAST: 'disorders' [FAIL]
+        
+        [REJECTED]  Candidate: 'university press'
+                    Match Detail: 
+                    FIRST: 'unites' [FAIL] 
+                    LAST: 'states' [FAIL]
+
+        [ACCEPTED]  Candidate: 'et al'
+                    Match Detail: 
+                    FIRST: 'et' [FAIL] 
+                    LAST: 'al' [FAIL]
+        ```
+        The decisions made during Iteration 1 rely directly on matching candidate tokens against our initial [positional stacks](#positional-stacks).
+
+        For example, *university press* is rejected because *university* is not present in the First Tokens Stack and *press* is not in the Last Tokens Stack. Conversely, *mental disorders* is accepted because *mental* exists in the First Tokens Stack; in Flexible mode, a candidate needs only a single token matching its corresponding positional slot to be approved.
+
+        ```
+        --> ITERATION 1 SUMMARY:
+        • Candidates accepted in this iteration: 10
+
+        • Newly learned tokens:
+        - First:  ['alcohol', 'depressive']
+        - Last:   ['health', 'disorders', 'illness' , 'depressive', 'episodes']
+
+        • Continue to next iteration? -> True
+        ```
+    * **Iteration 2: Re-evaluating Rejected Candidates with Expanded Stacks**
+
+        In Iteration 2, the algorithm attempts to evaluate the remaining candidates:
+
+        <a id="below"></a>
+        ```
+        ------------ ITERATION 2 ------------
+        [REJECTED] Candidate: 'united states'
+                Match Detail: 
+                FIRST: 'united' [FAIL] 
+                LAST: 'states' [FAIL]
+
+        [REJECTED] Candidate: 'nervous system'
+                Match Detail: 
+                FIRST: 'nervous' [FAIL] 
+                LAST: 'system' [FAIL]
+        ```
+
+        ```
+        --> ITERATION 2 SUMMARY:
+        • Candidates accepted in this iteration: 0
+        • Newly learned tokens: First=[] | Middle=[] | Last=[]
+        • Continue to next iteration? -> False
+        ```
+
+        Since no new candidates were accepted and no new tokens were learned, the loop terminates.
+
+        **Final Retained Candidates (10 promoted)**:
+
+        <a id="flexible-output"></a>
+        ```
+        term, n, frequency
+        bipolar disorder, 2, 270
+        mental health, 22, 144
+        mental disorders, 2, 118
+        mental illness, 2, 103
+        mental disorder, 2, 76
+        major depressive, 2, 64
+        alcohol use, 2, 63
+        depressive disorder, 2, 54
+        major depression, 2, 43
+        depressive episodes, 2, 36
+        ```
+
+        At the end of this process, the flexible TSR filter successfully promoted 10 high-confidence candidates out of the initial 20. 
+        The filtered list now consists entirely of domain-specific terms. High-frequency but off-topic terms, such as *"new york"* (107), *"united states"* (140), *"jacques lacan"* (40), and *"et al"* (36), were successfully excluded.
+        By filtering out generic terms, TSR ensures that only terms relevant to the target domain (*Mental Disorders*) are retained. This reduction makes it easier and faster for a domain specialist to perform final manual validation.
+
+2. **Strict Filtering**
+
+    In strict mode, partial matching is not permitted: a term candidate is retained only if all of its constituent tokens match their corresponding positional stacks (FTS, MTS, and LTS).
+
+    ```python
+    results.tsr(tsr_terms="tsr-terms.txt", type="strict", max_iterations=10)
+    ```
+
+    Because every token in an accepted candidate must already exist in the initial reference stacks, no new tokens are ever learned. Consequently, the vocabulary cannot expand recursively across iterations. Using our small 18-term seed list on the candidate batch reveals how strict filtering behaves:
     ```
     ------------ ITERATION 1 ------------
 
