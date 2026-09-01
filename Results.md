@@ -547,9 +547,9 @@ The method `save_candidates()` allows saving the candidate terms to disk.
 **Parameters**
 
 - `path`: path of the file to be saved. An extension can be passed to this argument to choose one of the supported ones: CSV, TXT, XLSX and JSONL. Defaults to .txt if no extension is detected.
-- `only_candidates`: exports only candidate terms, without n, and frequency,
+- `only_candidates`: if `True` exports only candidate terms, without n, and frequency, Defaults to `False`.
 - `by`: exports the data by segment or segment id by passing  `"segment"` or `"id"` respectively. If `"segment"`, data is exported containing segment id, segment, and candidate terms extracted from it. If `"id"`, the segment is omitted. Useful to inspect in detail which segments contain which terms.
-- `explode`: exports each candidate term in its own row, replicating id and/or segment accordingly. Only works if `by` is being used.
+- `explode`: if `True`, exports each candidate term in its own row, replicating id and/or segment accordingly. Only works if `by` is being used. Defaults to `False`.
 
 By default, candidate terms are saved in a tabular format, containing four columns: candidate, n, measure, and value.
 ```python
@@ -593,7 +593,7 @@ The first five segments of the file look like this:
 {"id":5,"segment":"The anterior region of Broca's area is involved in semantic processing, while the posterior region involves phonological processing (Bohsali, 2015).","candidates":["semantic processing","phonological processing"]}
 {"id":10,"segment":"Alcohol is addictive, and heavy long-term use results in many negative health and social consequences.","candidates":["long-term use","heavy long-term","heavy long-term use"]}
 ```
-If we do not want to include the segments, we may just export the segment ID:
+If we do not want to include the segments, we may just export the segment ID and a candidate term in each row:
 
 ```python
 results.save_candidates(path="candidates.csv", by="id", explode=True)
