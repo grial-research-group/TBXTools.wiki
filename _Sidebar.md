@@ -4,7 +4,7 @@
 
 ---
 
-#### **[[Tutorial]]**
+### **[[Tutorial]]**
   * [[Extractor]]
   * [[Methodology]]
     * [Statistical](https://github.com/gon-zalo/TBXTools/wiki/Methodology#statistical-terminology-extraction)
