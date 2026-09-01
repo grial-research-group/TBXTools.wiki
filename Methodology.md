@@ -6,7 +6,7 @@
 In the following subsections we describe how they work and their implementation.
 To perform an extraction, the user must configure a `Methodology` object with the required parameters and pass it to the `Extractor`. Each extraction methodology and its configuration options are detailed in the following subsections.
 
-## Statistical Terminology Extraction
+# Statistical Terminology Extraction
 
 The statistical methodology for terminology extraction is based on the calculation of **word $n$-grams**, that is, the combination of $n$ words occurring in a corpus. After this calculation, **filtering with stopwords** is performed, eliminating all the candidates beginning or ending with a word from a list of stopwords. To illustrate how statistical extraction works, consider the following example sentence:
 
@@ -28,29 +28,10 @@ When scaled to a whole corpus, this process generates a comprehensive list of ca
 
 <!-- (Por como está implementado hasta ahora aqui tendríamos que poner también el filtrado por innerstopwords- para catalan, french, english and spanish è nella funzione filterbystopwords) -->
 
-### Implementation in `TBXTools`
+## Implementation in `TBXTools`
 
 <!-- To demonstrate how to perform a statistical extraction in `TBXTools`, consider the python script below.  -->
 In this section, we will walk through the statistical extraction implementation step by step, breaking down the script into its key components and detailing each parameter used to configure both the `StatisticalMethodology` and the `Extractor`. 
-
-<!-- ```python
-from TBXTools import Extractor
-from TBXTools.methodology import StatisticalMethodology
-
-methodology = StatisticalMethodology(nmin=2, nmax=3, case_normalization=True)
-
-extractor = Extractor(
-    methodology=methodology,
-    project_name="statistical-example",
-    corpus="example-corpus.txt",
-    language="english"
-)
-
-results = extractor.extract()
-``` -->
-
-
-<!-- #### Step-by-Step Explanation -->
 
 1. **Imports** 
 
@@ -138,7 +119,7 @@ We call the `.extract()` method passing `verbose=False` as an optional parameter
 
 * `results:` Stores the extracted terminology list into a `Results` object for further processing.
 
-#### Candidate Terms
+### Candidate Terms
 
 By running the statistical extraction configured above, the system generates a list of raw candidate terms ordered by their corpus frequency. Below are the top candidate terms obtained from our example execution (generated using the `results.print_candidates()` method, which will be explored in depth later:
 
@@ -159,7 +140,7 @@ alcohol use, 2, 63
 Once the extraction process is complete, the resulting candidates are stored inside the `Results` object. 
 In the [Extraction Results](#extraction-results) section, we explore all the available methods and operations that can be performed on this object, including how to inspect candidate terms, export results, and apply filtering strategies to refine your candidate list.
 
-## Linguistic Terminology Extraction
+# Linguistic Terminology Extraction
 
 Linguistic terminology extraction is based on the search of certain **combinations of POS tags** in a text. 
 
@@ -194,7 +175,7 @@ To instruct the system on which tag combinations to target and extract, we must 
 
 In this example, we will focus on a simple *Adjective + Noun* (**#||ADJ #||NOUN**) pattern, though full-scale extractions typically rely on a more comprehensive list tailored to the target language and subject matter.
 
-### Pattern syntax in `TBXTools`
+## Pattern syntax in `TBXTools`
 
 `TBXTools` uses a very rich formalism for linguistic pattern expression. This formalism uses three fields: one for the **word form**, one for the **lemma** and one for the **POS tag**. The symbol *#* is used to specify which field will be extracted. 
 
@@ -214,7 +195,7 @@ When scanning the sentence, the system compares the tagged $n$-grams against our
 Once it evaluates `mental|mental|ADJ disorders|disorder|NOUN`, it recognizes a match with the **#||ADJ #||NOUN** pattern and extracts `mental disorder` as a candidate term.
 
 
-### Workflow Implementation in `TBXTools`
+## Workflow Implementation in `TBXTools`
 
 As described above, performing linguistic extraction requires:
 * a **pre-tagged corpus** 
@@ -232,7 +213,7 @@ To learn patterns automatically, the system requires two elements:
 In the following subsections, we will explore how the `LinguisticMethodology` class handles four core extraction scenarios. These scenarios depend entirely on your available data, specifically whether your corpus is already POS-tagged and whether you possess a pre-compiled list of patterns or you need TBXTools to generate one automatically.
 
 
-### Scenario A: Generating Corpus and Patterns from Scratch
+## Scenario A: Generating Corpus and Patterns from Scratch
 
 You can use this scenario when starting completely from raw inputs assets. `TBXTools` will automatically generate both required components for you:
 
@@ -262,7 +243,7 @@ extractor = Extractor(
 results = extractor.extract(verbose=False)
 ```
 
-#### Step by step explanation
+### Step by step explanation
 
 1. **Imports** 
 
@@ -309,7 +290,7 @@ methodology = LinguisticMethodology(
     evaluation_terms=evaluation_terms_list)
 ```
 
-#### Handling Pattern Sources: Predefined vs. Learned
+### Handling Pattern Sources: Predefined vs. Learned
 
 The LinguisticMethodology class supports two mutually exclusive parameters for handling POS patterns: 
 
@@ -319,7 +300,7 @@ The LinguisticMethodology class supports two mutually exclusive parameters for h
 
 If one of these 2 parameters is omitted (or left `None`), the system simply ignores it and relies on the provided one. In Scenario A, for example, because we pass `evaluation_terms`, we leave `linguistic_patterns` unassigned so it falls back to its default value of `None`.
 
-### Scenario B: Using Pre-existing Tagged Corpus and Linguistic Patterns
+## Scenario B: Using Pre-existing Tagged Corpus and Linguistic Patterns
 
 You can use this scenario if you already have both a POS tagged corpus and a set of predefined linguistic patterns.
 
@@ -346,7 +327,7 @@ extractor = Extractor(
 results = extractor.extract(verbose=False)
 ``` 
 
-#### Key Differences in Implementation
+### Key Differences in Implementation
 
 From this scenario onword, we highlight only the parameters that differ from scenario A:
 
@@ -368,7 +349,7 @@ methodology = LinguisticMethodology(
     )
 ```
 
-### Scenario C: Using Pre-existing Tagged Corpus and Generating Linguistic Patterns from Scratch
+## Scenario C: Using Pre-existing Tagged Corpus and Generating Linguistic Patterns from Scratch
 
 You can use this scenario when your corpus is already POS-tagged, but you lack predefined patterns and need TBXTools to infer them automatically from evaluation terms.
 
@@ -393,11 +374,11 @@ extractor = Extractor(
 
 results = extractor.extract(verbose=False)
 ```
-#### Key Differences in Implementation
+### Key Differences in Implementation
 
 Here, `is_corpus_tagged` remains `True`, but we pass `evaluation_terms` instead of `linguistic_patterns` so `TBXTools` can automatically learn the POS patterns.
 
-### Scenario D: Using Pre-existing Linguistic Patterns and Generating Tagged Corpus from Scratch
+## Scenario D: Using Pre-existing Linguistic Patterns and Generating Tagged Corpus from Scratch
 
 You can use this scenario if you already have a fixed set of linguistic patterns, but need `TBXTools` to process a raw, untagged corpus to generate its tagged version.
 
@@ -422,11 +403,11 @@ extractor = Extractor(
 
 results = extractor.extract(verbose=False)
 ```
-#### Key Differences in Implementation
+### Key Differences in Implementation
 
 In this configuration, we supply a list of predefined `linguistic patterns`, but the parameter `is_corpus_tagged` is set to `False`, meaning that `TBXTools` automatically handles the POS-tagging phase internally.
 
-### Running the Linguistic Extraction 
+## Running the Linguistic Extraction 
 
 Just as with statistical extraction, we execute the process by calling the `.extract()` method and assigning its output to the `results` object for further processing:
 
@@ -435,7 +416,7 @@ results = extractor.extract(verbose=False)
 ```
 The `results` object stores all extracted candidates and allows us to interact with, analyze and filter the extracted candidate terms as we will explore in detail in [Results](#extraction-results).
 
-## BERT-based extraction
+# BERT-based extraction
 
 This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. We have implemented this methodology in the `BertMethodology` class from the `methodology` module. To make use of everything related to BERT models you first need to install the necessary dependencies (it is explained in 1. How to install TBXTools).
 
@@ -445,11 +426,11 @@ To use this methodology, we first need a fine-tuned model on terminology extract
 
 First, the tool will lemmatize the corpus and the list of terms. Afterwards it will annotate the corpus by matching terms from the given list, that is, if a term from the list appears in the corpus, it will be labelled. Note that the lemmatized data is not used to train the model, only to generate the training labels. Once we run the training process, the labels are aligned to the raw corpus.
 
-### Implementation in `TBXTools`
+## Implementation in `TBXTools`
 
 The workflow in this case is slightly different. First, we need to create a `BertTrainer` object and configure it. Then  we use the methods `annotate()` and `train()`. 
 
-#### Annotation and training
+### Annotation and training
 This process can be done in one go, calling `annotate()` and `train()` at the same time in the same script. However, it can be done separately, since, once the data is annotated, it is saved into the database and can be accessed at any moment if we maintain the same `project_name`. This is useful for many reasons. If we intend to test different models on the same data, we do not need to annotate it repeatedly, saving precious time. In the following code snippets a two step process will be shown, for simplicity of presentation.
 
 First we import and initialize the `BertTrainer` object. This object is similar to the `Extractor` object, in that we need to pass to it similar arguments. The ones that are unique to this class are:
@@ -509,7 +490,7 @@ trainer.train(model=model, save_as="tutorial-model", split=True)
 
 >If no training arguments are passed, the tool will set some sensible defaults: `lr=5-e05`, `batch_size=16`, `weight_decay=0.01`, `epochs=3`, `warmup_ratio=0.0` and `gradient_accumulation=1`.
 
-#### Fine-tuning results
+### Fine-tuning results
 Running `train()` produces the following output. Note that we have filtered out some background library logs to keep things easy to read.
 
 ```
@@ -531,7 +512,7 @@ Model saved as 'tutorial-model'
 
 Even though the default training epochs parameter is 3, we are only showing metrics of the first one, since it is the best result and the best result is always the one that is saved to disk. We can see precision and recall are well balanced and the F1-score is pretty good, 0.72. However, we now need to test the model.
 
-### Extraction
+## Extraction
 Once our model has been fine-tuned, we can run the extraction. The workflow is the same as the other two methodologies, although this time we will be using the class `BertMethodology`.
 ```python
 from TBXTools import Extractor

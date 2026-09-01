@@ -1,11 +1,14 @@
 ### **Navigation**
 * [[Home]]
-* [[Getting-started]]
+* [[Getting started|Getting-started]]
 
 ### **Documentation**
 * **Tutorial**
   * [[Extractor]]
   * [[Methodology]]
+    * [Statistical]()
+    * [Linguistic]()
+    * [BERT-based]()
   * [[Results]]
   * [[Datasets]]
 

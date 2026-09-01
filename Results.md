@@ -1,6 +1,6 @@
 The `extract()` method generates a `Results` object. This object stores all the extracted candidates and serves us as our primary interface to interact with the extracted data. On this `Results` object, we can execute several inspection and filtering methods.
 
-## Inspecting the data
+# Inspecting the data
 
 
 1. `summary()`:
@@ -44,53 +44,14 @@ alcoholics anonymous, 2, 36
 depressive episodes, 2, 36
 ```
 
-<!-- 2. `ngrams()`
-
-Retrieves the raw list of generated $n$-grams.
-
-```python
-print(results.ngrams(20)) # Explicitly passing limit=20 for clarity
-```
-**Sample Output**:
-
-```
-['of the', 'in the', 'to the', 'and the', 'such as', 'as a', 'to be', 'on the', 'is a', 'bipolar disorder', 'that the', 'of a', 'for the', 'with the', 'by the', 'may be', 'in a', 'is the', 'has been', 'associated with']
-
-```
-3. `tokens()`
-
-Retrieves the raw list of tokens extracted from the corpus.
-
-```python
-print(results.tokens())
-```
-**Sample output**
-```
-['the', 'of', 'and', 'to', 'in', 'a', 'is', 'as', 'that', 'with', 'or', 'for', 'The', 'by', 'are', 'be', 'on', 'was', 'disorder', 'have']
-```
-
-4. `tagged_ngrams()` 
-
-(Only in the case of `LinguisticMethodology`)
-
-Retrieves the list of POS-tagged $n$-grams from the corpus.
-```python
-print(results.tagged_ngrams())
-```
-**Sample Output**
-
-```
-['of|of|ADP the|the|DET', ',|,|PUNCT and|and|CCONJ', 'in|in|ADP the|the|DET', ',|,|PUNCT the|the|DET', ')|)|PUNCT ,|,|PUNCT', 'to|to|ADP the|the|DET', ')|)|PUNCT .|.|PUNCT', 'such|such|ADJ as|as|ADP', 'and|and|CCONJ the|the|DET', ',|,|PUNCT which|which|PRON', 'as|as|ADP a|a|DET', 'to|to|PART be|be|AUX', ',|,|PUNCT or|or|CCONJ', '"|"|PUNCT .|.|PUNCT', 'on|on|ADP the|the|DET', ',|,|PUNCT a|a|DET', 'bipolar|bipolar|ADJ disorder|disorder|NOUN', ',|,|PUNCT "|"|PUNCT', ',|,|PUNCT but|but|CCONJ', 'is|be|AUX a|a|DET']
-``` -->
-
-## Postprocessing candidate terms
+# Postprocessing candidate terms
 
 So far we have covered the basic procedure for term extraction. However, several postprocessing strategies can be implemented to refine candidate quality. These filtering strategies include:
 `regex_exclusion`, `nest_normalization`, `lemmatization` and `tsr`. These filtering methods are applied directly to the `Results` object. 
 
 Applying these strategies is entirely optional, depending on your specific needs and data. You can choose to skip postprocessing altogether, apply all strategies, or selectively run only a subset of them. However, whenever multiple filters are applied, **users need to give serious thought to the execution order of these methods**. Given that each method directly modifies the internal state of the `Results` object, executing them in a different sequence can alter term counts or eliminate candidates prematurely.
 
-### Regular expressions exclusion
+## Regular expressions exclusion
 
 The `regex_exclusion()` method removes candidate terms that match specific regular expressions. This filtering strategy is particularly useful for filtering out unwanted recurring patterns or noise from your candidates list.
 
@@ -133,7 +94,7 @@ Applying regex exclusion: 100%|
 Excluded 7 terms
 ```
 
-### Nested frequency normalization
+## Nested frequency normalization
 
 The `nest_normalization()` method normalizes candidate term frequencies by accounting for nested subterms. 
 
@@ -211,7 +172,7 @@ This method evaluates this overlap using the `percent` parameter. Depending on w
     depressive disorder, 2, 54
     ```
 
-### Lemmatization
+## Lemmatization
 The `lemmatization` method performs lemmatization on all candidate terms, reducing inflected forms to their lemma and merging duplicates by summing their frequencies.
 ```python
 results.lemmatization()
@@ -230,7 +191,7 @@ mental disorder, 2, 194
 ```
 The token *mental* remains unchanged, while the plural token *disorders* is reduced to its singular lemma *disorder*. This turns *mental disorders* into *mental disorder*, allowing both candidates to merge into a single entry with a combined frequency.
 
-### Token Slot Recognition (TSR)
+## Token Slot Recognition (TSR)
 
 TSR is a **filtering strategy** based on [terminological tokens](#terminological-tokens) which is used to **rank** the extracted candidate terms. Unlike **raw frequency ranking**, TSR prioritizes candidates whose constituent tokens match known terminological tokens by placing true domain terms at the top of the candidate list. Since the extracted candidates always require manual verification by experts, this filtering method significantly reduces the total candidate volume allowing specialists to complete final validation easily and quickly.
 
@@ -570,10 +531,10 @@ Let's go over the three filtering modes implemented in the `tsr()` method:
 
     >On small sample datasets like the one used in this tutorial, the ranking impact may appear subtle, but on larger corpora, prioritizing strict terms significantly improves top-tier precision.
 
-### Declension normalization
+## Declension normalization
 
 
-### Saving candidate terms to disk
+## Saving candidate terms to disk
 ```python
 results.save_candidates("candidates.txt")
 ```
