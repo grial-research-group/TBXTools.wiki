@@ -1,7 +1,7 @@
 ### **Navigation**
 * [[Home]]
-* [[Getting started|Getting-started]]
 * [[How to install|How-to-install]]
+* [[Getting started|Getting-started]]
 
 ### **Documentation**
 * **[[Tutorial]]**
