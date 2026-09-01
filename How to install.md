@@ -1,4 +1,3 @@
-# Installing the library
 The following steps show how to install the dependencies of `TBXTools`:
 
 1. Clone the repository: `https://github.com/gon-zalo/TBXTools.git`

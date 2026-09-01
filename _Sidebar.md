@@ -1,8 +1,9 @@
-### **Navigation**
+## **Navigation**
 * [[Home]]
 * [[Getting started|Getting-started]]
+* [[How to install|How-to-install]]
 
-### **Documentation**
+## **Documentation**
 * **[[Tutorial]]**
   * [[Extractor]]
   * [[Methodology]]
@@ -14,6 +15,6 @@
 
 ***
 
-### **Resources**
+## **Resources**
 * [Project Repository](https://github.com/gon-zalo/TBXTools)
 * [Tutorial Data](https://github.com/gon-zalo/TBXTools/tutorial/)
