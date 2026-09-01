@@ -213,7 +213,7 @@ To learn patterns automatically, the system requires two elements:
 In the following subsections, we will explore how the `LinguisticMethodology` class handles four core extraction scenarios. These scenarios depend entirely on your available data, specifically whether your corpus is already POS-tagged and whether you possess a pre-compiled list of patterns or you need TBXTools to generate one automatically.
 
 
-## Scenario A: Generating Corpus and Patterns from Scratch
+### Scenario A: Generating Corpus and Patterns from Scratch
 
 You can use this scenario when starting completely from raw inputs assets. `TBXTools` will automatically generate both required components for you:
 
@@ -243,7 +243,7 @@ extractor = Extractor(
 results = extractor.extract(verbose=False)
 ```
 
-### Step by step explanation
+#### Step by step explanation
 
 1. **Imports** 
 
@@ -290,7 +290,7 @@ methodology = LinguisticMethodology(
     evaluation_terms=evaluation_terms_list)
 ```
 
-### Handling Pattern Sources: Predefined vs. Learned
+#### Handling Pattern Sources: Predefined vs. Learned
 
 The LinguisticMethodology class supports two mutually exclusive parameters for handling POS patterns: 
 
@@ -300,7 +300,7 @@ The LinguisticMethodology class supports two mutually exclusive parameters for h
 
 If one of these 2 parameters is omitted (or left `None`), the system simply ignores it and relies on the provided one. In Scenario A, for example, because we pass `evaluation_terms`, we leave `linguistic_patterns` unassigned so it falls back to its default value of `None`.
 
-## Scenario B: Using Pre-existing Tagged Corpus and Linguistic Patterns
+### Scenario B: Using Pre-existing Tagged Corpus and Linguistic Patterns
 
 You can use this scenario if you already have both a POS tagged corpus and a set of predefined linguistic patterns.
 
@@ -327,7 +327,7 @@ extractor = Extractor(
 results = extractor.extract(verbose=False)
 ``` 
 
-### Key Differences in Implementation
+#### Key Differences in Implementation
 
 From this scenario onword, we highlight only the parameters that differ from scenario A:
 
@@ -349,7 +349,7 @@ methodology = LinguisticMethodology(
     )
 ```
 
-## Scenario C: Using Pre-existing Tagged Corpus and Generating Linguistic Patterns from Scratch
+### Scenario C: Using Pre-existing Tagged Corpus and Generating Linguistic Patterns from Scratch
 
 You can use this scenario when your corpus is already POS-tagged, but you lack predefined patterns and need TBXTools to infer them automatically from evaluation terms.
 
@@ -374,11 +374,11 @@ extractor = Extractor(
 
 results = extractor.extract(verbose=False)
 ```
-### Key Differences in Implementation
+#### Key Differences in Implementation
 
 Here, `is_corpus_tagged` remains `True`, but we pass `evaluation_terms` instead of `linguistic_patterns` so `TBXTools` can automatically learn the POS patterns.
 
-## Scenario D: Using Pre-existing Linguistic Patterns and Generating Tagged Corpus from Scratch
+### Scenario D: Using Pre-existing Linguistic Patterns and Generating Tagged Corpus from Scratch
 
 You can use this scenario if you already have a fixed set of linguistic patterns, but need `TBXTools` to process a raw, untagged corpus to generate its tagged version.
 
@@ -403,11 +403,11 @@ extractor = Extractor(
 
 results = extractor.extract(verbose=False)
 ```
-### Key Differences in Implementation
+#### Key Differences in Implementation
 
 In this configuration, we supply a list of predefined `linguistic patterns`, but the parameter `is_corpus_tagged` is set to `False`, meaning that `TBXTools` automatically handles the POS-tagging phase internally.
 
-## Running the Linguistic Extraction 
+### Running the Linguistic Extraction 
 
 Just as with statistical extraction, we execute the process by calling the `.extract()` method and assigning its output to the `results` object for further processing:
 

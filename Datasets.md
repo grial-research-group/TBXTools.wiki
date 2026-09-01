@@ -1,5 +1,3 @@
-# Datasets
-
 The `datasets` module implemented in the tool supports functions to load human-annotated datasets for ATE to quickly evaluate the implementation of, specially, BERT-based models. These datasets are packaged with the tool in JSONL, and are loaded using `pandas`. These datasets are ready to be used with the tool for training, validating, and evaluating (specially) BERT-based models, although they might prove useful to test other methodologies and postprocessing methods or prototype. 
 
 Currenly, only the [DETECH26](https://github.com/gmdn/DETECH2026) dataset is available. Each dataset contains three attributes:
