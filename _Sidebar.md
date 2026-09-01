@@ -1,8 +1,6 @@
 ### **Navigation**
 * [[Home]]
-* [[2.-Getting-started]]
-
-***
+* [[Getting-started]]
 
 ### **Documentation**
 * **Tutorial**
