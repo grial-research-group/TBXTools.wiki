@@ -243,12 +243,12 @@ From our initial list of [TSR terms](#tsr-terms) we will obtain the following st
 <a id="positional-stacks"></a>
 
 ```
-[DEBUG] Extracting components from 18 reference tsr_terms...
+[DEBUG] Extracting components from 15 reference tsr_terms...
 
 [DEBUG] Initial TSR Vocabulary:
-  • First (15): ['american', 'bipolar', 'control', 'health', 'latin', 'major', 'mental', 'mood', 'neurodevelopmental', 'psychiatric', 'psychotic', 'risk', 'sleep', 'substance', 'use']
-  • Middle (2): ['american', 'health']
-  • Last (10): ['apnea', 'community', 'depression', 'diagnosis', 'disorder', 'factor', 'problem', 'professional', 'service', 'use']
+  • First (15): ['bipolar', 'control', 'health', 'major', 'mental', 'mood', 'neurodevelopmental', 'psychiatric', 'psychotic', 'risk', 'sleep', 'substance']
+  • Middle (2): ['health']
+  • Last (10): ['apnea', 'depression', 'diagnosis', 'disorder', 'factor', 'problem', 'professional', 'service', 'use']
 ```
 
 Once the initial positional stacks are populated, the TSR method evaluates each candidate term based on its constituent tokens. 
@@ -312,15 +312,15 @@ Let's go over the three filtering modes implemented in the `tsr()` method:
                     FIRST: 'bipolar' [OK] 
                     LAST: 'disorder' [OK] 
 
-        [ACCEPTED] Candidate: 'mental disorders'
-                Match Detail: 
-                FIRST: 'mental' [OK] 
-                LAST: 'disorders' [FAIL]
+        [ACCEPTED]  Candidate: 'mental disorders'
+                    Match Detail: 
+                    FIRST: 'mental' [OK] 
+                    LAST: 'disorders' [FAIL]
         
-        [REJECTED] Candidate: 'university press'
-                Match Detail: 
-                FIRST: 'unites' [FAIL] 
-                LAST: 'states' [FAIL]
+        [REJECTED]  Candidate: 'university press'
+                    Match Detail: 
+                    FIRST: 'unites' [FAIL] 
+                    LAST: 'states' [FAIL]
 
         [ACCEPTED]  Candidate: 'et al'
                     Match Detail: 
