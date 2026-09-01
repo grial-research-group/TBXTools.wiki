@@ -1,10 +1,10 @@
-### **Navigation**
 * [[Home]]
 * [[How to install|How-to-install]]
 * [[Getting started|Getting-started]]
 
-### **Documentation**
-* **[[Tutorial]]**
+---
+
+### **[[Tutorial]]**
   * [[Extractor]]
   * [[Methodology]]
     * [Statistical](https://github.com/gon-zalo/TBXTools/wiki/Methodology#statistical-terminology-extraction)
@@ -13,7 +13,7 @@
   * [[Results]]
   * [[Datasets]]
 
-***
+---
 
 ### **Resources**
 * [Project Repository](https://github.com/gon-zalo/TBXTools)
