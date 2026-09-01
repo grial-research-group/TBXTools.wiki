@@ -4,7 +4,7 @@
 
 ---
 
-### **[[Tutorial]]**
+**[[Tutorial]]**
   * [[Extractor]]
   * [[Methodology]]
     * [Statistical](https://github.com/gon-zalo/TBXTools/wiki/Methodology#statistical-terminology-extraction)
@@ -12,9 +12,3 @@
     * [BERT-based](https://github.com/gon-zalo/TBXTools/wiki/Methodology#bert-based-extraction)
   * [[Results]]
   * [[Datasets]]
-
----
-
-### **Resources**
-* [Project Repository](https://github.com/gon-zalo/TBXTools)
-* [Tutorial Data](https://github.com/gon-zalo/TBXTools/tutorial/)
