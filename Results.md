@@ -34,7 +34,7 @@ The method `print_candidates()` displays in the terminal a formatted list of the
 ```python
 results.print_candidates(limit=20, n=2, verbose=True)
 ```
-**Optional parameters**:
+**Parameters**:
 
 * `limit`: The maximus number of terms to display (Default: `20`).
 * `n`: Filters candidates to a specific $n$-gram length.
@@ -82,9 +82,9 @@ The `regex_exclusion()` method removes candidate terms that match specific regul
 * `regexes`: accepts a path to a text file (e.g., *regexes.txt*) or a Python list of strings (e.g., `[".+ health", ".+ diseases"]`).
 
 * `mode`: defines how strictly patterns are matched. 
-    * `strict` (Default): Requires a full-string match (`re.fullmatch()`) and an exact token count (word $n$-gram) match. It removes only complete matches, leaving intact longer phrases that contain the pattern.
+    * `"strict"` (Default): Requires a full-string match (`re.fullmatch()`) and an exact token count (word $n$-gram) match. It removes only complete matches, leaving intact longer phrases that contain the pattern.
     
-    * `flexible`: uses substring searching (`re.search()`). It removes any candidate term that contains the regex pattern anywhere within it, regardless of the term's overall length.
+    * `"flexible"`: uses substring searching (`re.search()`). It removes any candidate term that contains the regex pattern anywhere within it, regardless of the term's overall length.
 
 * `verbose`: if `True`, displays real-time progress and logs of each excluded candidate alongside the matching regex. Defaults to False.
 
@@ -195,7 +195,7 @@ This method evaluates this overlap using the `percent` parameter. Depending on w
     ```
 
 ## Lemmatization
-The `lemmatization` method performs lemmatization on all candidate terms, reducing inflected forms to their lemma and merging duplicates by summing their frequencies.
+The `lemmatization` method lemmatizes all candidate terms, using `spaCy`, reducing inflected forms to their lemma and merging duplicates by summing their frequencies.
 ```python
 results.lemmatization()
 ```
@@ -205,7 +205,7 @@ term, n, frequency
 mental disorder, 2, 76
 mental disorders, 2, 118
 ```
-After applying `lemmatization`:
+After applying `lemmatization()`:
 
 ```
 term, n, frequency
@@ -301,6 +301,7 @@ et al, 2, 36
 alcoholics anonymous, 2, 36
 depressive episodes, 2, 36
 ```
+For an more in-depth description TSR, you can also read [this paper](https://www.jbe-platform.com/content/journals/10.1075/term.00016.vaz). 
 
 **Parameters**
 
@@ -482,7 +483,6 @@ Instead of choosing between a strict or flexible strategy, the algorithm splits 
 * First Pass (Strict Mode): Runs a strict evaluation to extract only candidate terms that perfectly match all positional slots. This ensures that top-ranked terms have maximum precision.
 
     **Iteration 1: Strict Mode**
-
 
     ```
     ------------ ITERATION 1 (Strict) ------------
