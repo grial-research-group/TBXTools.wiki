@@ -5,7 +5,25 @@ The `extract()` method generates a `Results` object. This object stores all the 
 
 ## Visualize a summary of the data:
 
-The method `summary()`
+The method `summary()` displays in the terminal a detailed summary of the extraction:
+
+```
+------------------------- SUMMARY --------------------------
+Segments in corpus: 10375
+Candidate terms: 6415
+------------------------------------------------------------
+2-GRAMS  |  Total: 4652
+  bipolar disorder, mental health, united states, mental
+  disorders, new york, mental illness, golden rule, mental
+  disorder, major depressive, alcohol use
+
+3-GRAMS  |  Total: 1763
+  people with bipolar, major depressive disorder, bipolar i
+  disorder, manual of mental, alcohol use disorder, american
+  psychiatric association, people with aphasia, world health
+  organization, risk of suicide, cognitive behavioral
+  therapy
+```
 
 
 ## Visualize the top candidate terms

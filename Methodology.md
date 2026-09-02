@@ -3,8 +3,7 @@
 * Linguistic
 * BERT-based
 
-In the following subsections we describe how they work and their implementation.
-To perform an extraction, the user must configure a `Methodology` object with the required parameters and pass it to the `Extractor`. Each extraction methodology and its configuration options are detailed in the following subsections.
+In the following subsections we describe how they work and their implementation. To perform an extraction, the user must configure a `Methodology` object with the required parameters and pass it to the `Extractor`. Each extraction methodology and its configuration options are detailed in the following subsections. Please, refer first to the [Extractor](#https://github.com/gon-zalo/TBXTools/wiki/Extractor) section if you haven't read it.
 
 # Statistical Terminology Extraction
 

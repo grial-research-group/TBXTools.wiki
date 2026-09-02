@@ -2,7 +2,7 @@ This tutorial showcases in detail all the functionalities implemented in `TBXToo
 
 The tutorial is divided in four sections, each for one of the classes that users need to interact with, and a *Datasets* section that goes over the `datasets` module. The `Extractor` and `Methodology` classes go hand in hand, whereas `Results` handles the postprocessing of candidate terms once the extraction has been executed.
 
-**Code example using the statistical methodology:**
+**Code example using the statistical methodology class:**
 ```python
 from TBXTools import Extractor
 from TBXTools.methodology import StatisticalMethodology
