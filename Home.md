@@ -2,7 +2,7 @@
 
 `TBXTools` is a free and open-source Python library for automatic terminology extraction (ATE). It supports techniques and algorithms for the detection of terms in corpora, using traditional methodologies such as statistical or linguistic, as well as a more recent methodology based on BERT (Bidirectional encoder representations from transformers).
 
-It supports monolingual automatic terminology extraction using 3 different methodologies:
+It supports monolingual automatic terminology extraction using three different methodologies:
 
 - Statistical
 - Linguistic
