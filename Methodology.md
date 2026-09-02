@@ -28,7 +28,7 @@ Three different extraction methodologies are currently supported in `TBXTools`:
 * Linguistic (`LinguisticMethodology`)
 * BERT-based (`BertMethodology`)
 
-Each extraction methodology and its configuration options are detailed in the following subsections.
+Each extraction methodology and its configuration options are detailed in the following sections.
 
 
 # Statistical Terminology Extraction

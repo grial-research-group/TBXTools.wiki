@@ -7,6 +7,10 @@ The `extract()` method generates a `Results` object. This object stores all the 
 
 The method `summary()` displays in the terminal a detailed summary of the extraction:
 
+```python
+results.summary()
+```
+Output:
 ```
 ------------------------- SUMMARY --------------------------
 Segments in corpus: 10375
@@ -31,16 +35,17 @@ Candidate terms: 6415
 
 The method `print_candidates()` displays in the terminal a formatted list of the top extracted candidate terms.
 
-```python
-results.print_candidates(limit=20, n=2, verbose=True)
-```
 **Parameters**:
 
 * `limit`: The maximus number of terms to display (Default: `20`).
 * `n`: Filters candidates to a specific $n$-gram length.
 * `verbose`: When set to `True`, includes $n$-gram length and frequency statistics in the output. Default to `False`.
 
-**Example output**:
+```python
+results.print_candidates(limit=20, n=2, verbose=True)
+```
+
+Output:
 ```
 Top 20 candidate terms (n = 2):
 term, n, frequency
@@ -215,7 +220,7 @@ The token *mental* remains unchanged, while the plural token *disorders* is redu
 
 ## Token Slot Recognition (TSR)
 
-TSR is a **filtering strategy** based on [terminological tokens](#terminological-tokens) which is used to **rank** the extracted candidate terms. Unlike **raw frequency ranking**, TSR prioritizes candidates whose constituent tokens match known terminological tokens by placing true domain terms at the top of the candidate list. Since the extracted candidates always require manual verification by experts, this filtering method significantly reduces the total candidate volume allowing specialists to complete final validation easily and quickly.
+TSR is a **filtering strategy** based on terminological tokens which is used to **rank** the extracted candidate terms. Unlike **raw frequency ranking**, TSR prioritizes candidates whose constituent tokens match known terminological tokens by placing true domain terms at the top of the candidate list. Since the extracted candidates always require manual verification by experts, this filtering method significantly reduces the total candidate volume allowing specialists to complete final validation easily and quickly.
 
 **How does it work?**
 
@@ -301,17 +306,17 @@ et al, 2, 36
 alcoholics anonymous, 2, 36
 depressive episodes, 2, 36
 ```
-For an more in-depth description TSR, you can also read [this paper](https://www.jbe-platform.com/content/journals/10.1075/term.00016.vaz). 
+For an more in-depth description of TSR, you can also read [this paper](https://www.jbe-platform.com/content/journals/10.1075/term.00016.vaz). 
 
 **Parameters**
 
-* `tsr_terms`: path to a plain text file or a Python list of strings (e.g., `["bipolar disorder", "mental health"]`). In our case, we will pass the [TSR terms](#tsr-terms) file that we detailed above.
+* `tsr_terms`: path to a plain text file or a Python list of strings (e.g., `["bipolar disorder", "mental health"]`). In our case, we will pass the [TSR terms](https://github.com/gon-zalo/TBXTools/wiki/Tutorial#data) available in our repository.
 
 * `mode`: the filtering strategy (`strict`, `flexible`, or `combined`). Default is `strict`.
 
 * `max_iterations`: loop ceiling for recursion. Defaults to 10000000000 but the algorithm will naturally stop earlier once no new tokens are learned.
 
-During execution, candidate terms are evaluated in descending order of frequency. When a candidate is accepted because at least one token matches, its remaining unknown tokens are immediately learned and appended to the stacks. This recursive expansion allows TSR to accept new candidates in subsequent iterations.
+During execution, candidate terms are evaluated in descending order of frequency. When a candidate is accepted because at least one token matches, its remaining unknown tokens are immediately learned and appended to the stacks. This recursive expansion allows TSR to accept new candidates in subsequent iterations. 
 
 Let's go over the three filtering modes implemented in the `tsr()` method:
 
@@ -565,11 +570,11 @@ The method `save_candidates()` allows saving the candidate terms to disk.
 **Parameters**
 
 - `path`: path of the file to be saved. An extension can be passed to this argument to choose one of the supported ones: CSV, TXT, XLSX and JSONL. Defaults to .txt if no extension is detected.
-- `only_candidates`: if `True` exports only candidate terms, without n, and frequency, Defaults to `False`.
-- `by`: exports the data by segment or segment id by passing  `"segment"` or `"id"` respectively. If `"segment"`, data is exported containing segment id, segment, and candidate terms extracted from it. If `"id"`, the segment is omitted. Useful to inspect in detail which segments contain which terms.
+- `only_candidates`: if `True` exports only candidate terms, without $n$, and frequency, Defaults to `False`.
+- `by`: exports the data by segment or segment id, omitting $n$ and frequency information, by passing  `"segment"` or `"id"` respectively. If `"segment"`, data is exported containing segment id, segment, and candidate terms extracted from it. If `"id"`, the segment is omitted. Useful to inspect in detail which segments contain which terms.
 - `explode`: if `True`, exports each candidate term in its own row, replicating id and/or segment accordingly. Only works if `by` is being used. Defaults to `False`.
 
-By default, candidate terms are saved in a tabular format, containing four columns: candidate, n, measure, and value.
+By default, candidate terms are saved in a tabular format, containing four columns: candidate, $n$, measure, and value.
 ```python
 results.save_candidates("candidates")
 ```
@@ -599,7 +604,7 @@ insanity defense	2	frequency	38
 wernicke's aphasia	2	frequency	37
 ```
 
-If we want to inspect in detail the segments, we may use the `by` argument. We will also save it to JSONL:
+If we want to inspect the segments and the terms extracted from them in detail, we may use the `by` argument. We will also save it to JSONL this time:
 ```python
 results.save_candidates(path="candidates.jsonl", by="segment")
 ```
@@ -616,7 +621,7 @@ If we do not want to include the segments, we may just export the segment ID and
 ```python
 results.save_candidates(path="candidates.csv", by="id", explode=True)
 ```
-The resulting file looks like this (we are only showing the candidate terms extracted from the first segment):
+The resulting file, in CSV format this time, looks like this (we are only showing the candidate terms extracted from the first segment):
 ```
 id,candidates
 0,psychiatric disorders
