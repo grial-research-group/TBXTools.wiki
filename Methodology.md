@@ -102,7 +102,7 @@ extractor = Extractor(
 results = extractor.extract()
 ```
 
-Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by our `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
+Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
 
 # Linguistic Terminology Extraction
 
@@ -290,13 +290,13 @@ extractor = Extractor(
 results = extractor.extract()
 ```
 
-Once both classes have been configured, we may run the extraction. Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by our `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
+Once both classes have been configured, we may run the extraction. Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
 
 # BERT-based extraction
 
-This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. We have implemented this methodology in the `BertMethodology` class from the `methodology` module. To make use of everything related to BERT models you first need to install the necessary dependencies (it is explained in 1. How to install TBXTools).
+This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. To make use of everything related to BERT models you first need to install the necessary dependencies (it is explained in 1. How to install TBXTools).
 
-To use this methodology, we first need a fine-tuned model on terminology extraction using BIO labels. We can fine-tune a model using the `BertTrainer` class from the `trainer` module. For this, we will only need:
+To use this methodology, we first need a fine-tuned model on terminology extraction using BIO labels. For this, we will only need:
 - A list of external terms.
 - A corpus.  
 
@@ -304,12 +304,15 @@ First, the tool will lemmatize the corpus and the list of terms. Afterwards it w
 
 ## Implementation in `TBXTools`
 
-The workflow in this case is slightly different. First, we need to create a `BertTrainer` object and configure it. Then  we use the methods `annotate()` and `train()`. 
+We have implemented this extraction methodology in the `BertMethodology` class from the `methodology` module. To fine-tune a model, we have to use the `BertTrainer` class from the `trainer` module, which we will do first.
 
 ### Annotation and training
-This process can be done in one go, calling `annotate()` and `train()` at the same time in the same script. However, it can be done separately, since, once the data is annotated, it is saved into the database and can be accessed at any moment if we maintain the same `project_name`. This is useful for many reasons. If we intend to test different models on the same data, we do not need to annotate it repeatedly, saving precious time. In the following code snippets a two step process will be shown, for simplicity of presentation.
+This process can be done in one go, calling `annotate()` (to annotate the data) and `train()` (to fine-tune the model) at the same time in the same script. However, it can be done separately, since, once the data is annotated, it is saved into the database and can be accessed at any moment if we maintain the same `project_name`. This is useful for many reasons. If we intend to test different models on the same data, we do not need to annotate it repeatedly, saving precious time. In the following code snippets a two step process will be shown, for simplicity of presentation.
 
-First we import and initialize the `BertTrainer` object. This object is similar to the `Extractor` object, in that we need to pass to it similar arguments. The ones that are unique to this class are:
+First we import and initialize the `BertTrainer` object. This object is similar to the `Extractor` object, in that we need to pass to it similar arguments.
+
+**Unique parameters**
+
 - `external_terms`: the list of terms which will be used by the tool to annotate the corpus.
 - `labeling_scheme`: the labeling scheme to annotate the data or train the model with. It defaults to BIO (BILOU will also be supported in the future).
 - `seed`: an integer to make the output deterministic. It is used when sampling data. Defaults to 123. 
@@ -408,8 +411,7 @@ results = extractor.extract()
 
 <!-- need to show examples of the extraction here -->
 
-
-Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by our `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
+Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
 
 ---
 
