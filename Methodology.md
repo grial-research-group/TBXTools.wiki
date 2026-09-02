@@ -195,7 +195,7 @@ When scanning the sentence, the system compares the tagged $n$-grams against our
 Once it evaluates `mental|mental|ADJ disorders|disorder|NOUN`, it recognizes a match with the **#||ADJ #||NOUN** pattern and extracts `mental disorder` as a candidate term.
 
 
-## Workflow Implementation in `TBXTools`
+## Implementation in `TBXTools`
 
 As described above, performing linguistic extraction requires:
 * a **pre-tagged corpus** 
@@ -434,9 +434,9 @@ The workflow in this case is slightly different. First, we need to create a `Ber
 This process can be done in one go, calling `annotate()` and `train()` at the same time in the same script. However, it can be done separately, since, once the data is annotated, it is saved into the database and can be accessed at any moment if we maintain the same `project_name`. This is useful for many reasons. If we intend to test different models on the same data, we do not need to annotate it repeatedly, saving precious time. In the following code snippets a two step process will be shown, for simplicity of presentation.
 
 First we import and initialize the `BertTrainer` object. This object is similar to the `Extractor` object, in that we need to pass to it similar arguments. The ones that are unique to this class are:
-- `external_terms`. The list of terms which will be used by the tool to annotate the corpus.
-- `labeling_scheme`. The labeling scheme to annotate the data or train the model with. It defaults to BIO (at least BILOU will be supported in the future).
-- `seed`. An integer to make the output deterministic. It is used when sampling data. Defaults to 123. 
+- `external_terms`: the list of terms which will be used by the tool to annotate the corpus.
+- `labeling_scheme`: the labeling scheme to annotate the data or train the model with. It defaults to BIO (BILOU will also be supported in the future).
+- `seed`: an integer to make the output deterministic. It is used when sampling data. Defaults to 123. 
 
 Once we have configured our trainer, we can call `annotate()`. We can pass an integer to the `sample` argument of this method, which will sample that number of segments from the data, before annotating it. This is useful if our corpus is really big and we want to run some tests before annotating the whole data. 
 
@@ -449,7 +449,8 @@ trainer = BertTrainer(
     language="en",
     external_terms="wiki-terms-medicine.txt"
     )
-    trainer.annotate()
+
+trainer.annotate()
 ```
 Output:
 
@@ -469,17 +470,17 @@ Annotating segments with BIO labels: 100%|████████████�
 1254 segments without terms.
 ```
 
-Once the annotation process is done, we can see some information relative to our data. In this case we obtained 9121 segments with terms, which is the important part. Now we can look for a BERT-based model in Hugging Face. For this tutorial, we will be using the original  `bert-base-uncased`, which has good performance in English.
+Once the annotation process is done, we can see some information relative to our data. In this case we obtained 9121 segments with terms, which is the important part. Now we can look for a BERT-based model in Hugging Face. For this tutorial, we will be using the original `bert-base-uncased`, which has good performance in English.
 
-> Note that we are showcasing the process in two steps. If you are following the same process, now you have to remove the `annotate()` line so that it does not run. However, if you do not, the tool will raise an error to inform you and the data will not be lost. 
+> Note that we are showcasing the process in two steps. If you are following the same process, now you have to remove the `annotate()` line so that it does not run. If you do not, the tool will raise an error to inform you and the data will not be lost. 
 
 The `train()` method accepts several arguments:
-- `model`. The Hugging Face name of the BERT-based model to be fine-tuned.
-- `save_as`. Path of the model to save to disk. If we intend to save our fine-tuned model for further term extraction, we need to use this argument.
-- `split`. If True, it will evaluate model performance using a 20% validation split of the data. Defaults to False.
-- `expand_labels`. If True, assigns B labels to all the subwords of the first word and I to the remaining words/subwords, instead of assigning B only to the first subword token of the term. Defaults to False because we found better performance this way.
-- `only_segments_with_terms`. If True, it will only use in training the segments that contain terms. In our case it would use the 9121 segments with terms of our data and ignore the ones without. It defaults to True.
-- `sample`. Number of sentences to randomly sample out of the annotated data. Similar to the one in `annotate()`, but this one samples the already annotated data. Useful when we have a huge number of segments with terms and we want to test on a smaller sample of data.
+- `model`: the Hugging Face name of the BERT-based model to be fine-tuned.
+- `save_as`: path of the model to save to disk. If we intend to save our fine-tuned model for further term extraction, we need to use this argument.
+- `split`: if True, it will evaluate model performance using a 20% validation split of the data. Defaults to False.
+- `expand_labels`: if True, assigns B labels to all the subwords of the first word and I to the remaining words/subwords, instead of assigning B only to the first subword token of the term. Defaults to False because we found better performance this way.
+- `only_segments_with_terms`: if True, it will only use in training the segments that contain terms. In our case it would use the 9121 segments with terms of our data and ignore the ones without. It defaults to True.
+- `sample`: number of sentences to randomly sample out of the annotated data. Similar to the one in `annotate()`, but this one samples the already annotated data. Useful when we have a huge number of segments with terms and we want to test on a smaller sample of data.
 
 It also accepts some important learning arguments, like the ones in `transformers`: learning rate (`lr`), batch size (`batch_size`), weight_decay (`weight_decay`), epochs (`epochs`), warmup ratio (`warmup_ratio`) and gradient accumulation (`gradient_accumulation`). For this example we are keeping the default arguments, except `split`. We are also saving it, in order to extract terms later on.
 
@@ -510,10 +511,10 @@ Parameters: lr = 5e-05, batch size = 16, weight decay = 0.01, warmup ratio = 0.0
 Model saved as 'tutorial-model'
 ```
 
-Even though the default training epochs parameter is 3, we are only showing metrics of the first one, since it is the best result and the best result is always the one that is saved to disk. We can see precision and recall are well balanced and the F1-score is pretty good, 0.72. However, we now need to test the model.
+Even though the default training epochs parameter is 3, we are only showing metrics of the first one, since it is the best result and the best result is always the one that is saved to disk. We can see precision (0.70) and recall (0.73) are well balanced and the F1-score is pretty good (0.72). However, we now need to see the terms that the model extracts.
 
-## Extraction
-Once our model has been fine-tuned, we can run the extraction. The workflow is the same as the other two methodologies, although this time we will be using the class `BertMethodology`.
+### Extraction
+Once our model has been fine-tuned, we can run the extraction. The workflow is the same as the other two methodologies, although this time we will be using the `BertMethodology` class.
 ```python
 from TBXTools import Extractor
 from TBXTools.methodology import BertMethodology
@@ -528,5 +529,7 @@ extractor = Extractor(
 
 results = extractor.extract()
 ```
+
+---
 
 Next section: [Results](https://github.com/gon-zalo/TBXTools/wiki/Results)

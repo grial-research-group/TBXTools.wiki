@@ -1,12 +1,12 @@
-The `datasets` module implemented in the tool supports functions to load human-annotated datasets for ATE to quickly evaluate the implementation of, specially, BERT-based models. These datasets are packaged with the tool in JSONL, and are loaded using `pandas`. These datasets are ready to be used with the tool for training, validating, and evaluating (specially) BERT-based models, although they might prove useful to test other methodologies and postprocessing methods or prototype. 
+The `datasets` module implemented in the tool supports functions to load human-annotated datasets for ATE to quickly evaluate the implementation of, specially, BERT-based models. These datasets are packaged with the tool in JSONL, and are loaded using `pandas`. These datasets are ready to be used with the tool for training, validating, and evaluating (specially) BERT-based models, although they might prove useful to test other methodologies and postprocessing methods.
 
-Currenly, only the [DETECH26](https://github.com/gmdn/DETECH2026) dataset is available. Each dataset contains three attributes:
+Each dataset contains three attributes:
 
 - `df`: contains a `pandas` dataframe.
 - `golden_labels`: contains the annotated terms of each segment in the corpus.
 - `corpus`: contains the segmented corpus.
 
-The split can be accessed by passing either `"test"` or `"train"` to the `split` argument of the load function
+The split can be accessed by passing either `"test"` or `"train"` to the `split` argument of the load function. Currenly, only the [DETECH26](https://github.com/gmdn/DETECH2026) dataset is available, it can be loaded with the function `load_detech26()`.
 
 ```python
 from TBXTools.datasets import load_detech26
