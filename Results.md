@@ -37,7 +37,7 @@ The method `print_candidates()` displays in the terminal a formatted list of the
 
 **Parameters**:
 
-* `limit`: The maximus number of terms to display (Default: `20`).
+* `limit`: The maximus number of terms to display. Default is 20.
 * `n`: Filters candidates to a specific $n$-gram length.
 * `verbose`: When set to `True`, includes $n$-gram length and frequency statistics in the output. Default to `False`.
 
@@ -73,12 +73,13 @@ depressive episodes, 2, 36
 
 # Postprocessing candidate terms
 
-So far we have covered the basic procedure for term extraction. However, several postprocessing strategies can be implemented to refine candidate quality. These filtering strategies include:
-`regex_exclusion`, `nest_normalization`, `lemmatization` and `tsr`. These filtering methods are applied directly to the `Results` object. 
+So far we have covered the basic procedure for term extraction. However, several postprocessing strategies can be implemented to refine candidate quality. These filtering strategies include: regular expression exclusion, nested frequency normalization, lemmatization, and Token Slot Recognition (TSR). These filtering methods are applied directly to the candidate terms stored in the `Results` object. 
 
-Applying these strategies is entirely optional, depending on your specific needs and data. You can choose to skip postprocessing altogether, apply all strategies, or selectively run only a subset of them. However, whenever multiple filters are applied, **users need to give serious thought to the execution order of these methods**. Given that each method directly modifies the internal state of the `Results` object, executing them in a different sequence can alter term counts or eliminate candidates prematurely.
+Applying these strategies is entirely optional, depending on your specific needs and data. You can choose to skip postprocessing altogether, apply all strategies, or selectively run only a subset of them. However, whenever multiple filters are applied, **users need to give serious thought to the execution order of these methods**. Given that each method directly modifies the internal state of the `Results` object, the sequence in which they are executed will make the results vary.
 
-## Regular expressions exclusion
+
+
+## Regular expression exclusion
 
 The `regex_exclusion()` method removes candidate terms that match specific regular expressions. This filtering strategy is particularly useful for filtering out unwanted recurring patterns or noise from your candidates list.
 
@@ -563,7 +564,7 @@ The key advantage of this strategy lies in candidate ranking. By running strict 
 ## Declension normalization
 .
 
-## Saving candidate terms to disk
+# Saving candidate terms to disk
 
 The method `save_candidates()` allows saving the candidate terms to disk.
 
