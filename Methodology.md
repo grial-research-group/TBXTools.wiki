@@ -294,7 +294,7 @@ Once both classes have been configured, we may run the extraction. Once the extr
 
 # BERT-based extraction
 
-This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. To make use of everything related to BERT models you first need to install the necessary dependencies (it is explained in 1. How to install TBXTools).
+This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. To make use of everything related to BERT models you first need to install the necessary dependencies (this is explained in [How to install](https://github.com/gon-zalo/TBXTools/wiki/How-to-install)).
 
 To use this methodology, we first need a fine-tuned model on terminology extraction using BIO labels. For this, we will only need:
 - A list of external terms.

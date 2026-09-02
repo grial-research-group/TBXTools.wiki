@@ -4,8 +4,8 @@
 
 To use the tool, you need at least two components: 
 
-- `Extractor`: The main class you interact with.
-- `Methodology`: A configuration object for your specific extraction method. Currently, three different methodologies are supported: statistical (`StatisticalMethodology`), linguistic (`LinguisticMethodology`), and BERT-based (`BertMethodology`).
+- `Extractor`: the main class you interact with.
+- `Methodology`: a configuration object for your specific extraction method. Currently, three different methodologies are supported: statistical (`StatisticalMethodology`), linguistic (`LinguisticMethodology`), and BERT-based (`BertMethodology`).
 
 You can import the `Extractor` directly from the root package, and your chosen `Methodology` from the methodologies module.
 
