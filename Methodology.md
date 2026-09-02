@@ -115,6 +115,7 @@ To perform linguistic extraction, our corpus must first be **POS-tagged**. Below
 ```The|the|DET  causes|cause|NOUN  of|of|ADP  mental|mental|ADJ  disorders|disorder|NOUN  are|be|AUX  often|often|ADV  unclear|unclear|ADJ```
 
 Next, the system generates the tagged $n$-grams from the processed text. In this example, restricting the length to bigrams yields the following tagged candidates:
+
 ```
 The|the|DET  causes|cause|NOUN
 
@@ -129,8 +130,8 @@ disorders|disorder|NOUN  are|be|AUX
 are|be|AUX  often|often|ADV
 
 often|often|ADV  unclear|unclear|ADJ
-
 ```
+
 To instruct the system on which tag combinations to target and extract, we must supply a list of **linguistic patterns**. These patterns depend on both the target language and the specific domain of the corpus we are working on. In this example, we will focus on a simple *Adjective + Noun* (**#||ADJ #||NOUN**) pattern, though full-scale extractions typically rely on a more comprehensive list tailored to the target language and subject matter.
 
 ## Pattern syntax in `TBXTools`
@@ -196,8 +197,6 @@ You can use this scenario when starting completely from raw inputs assets. `TBXT
 
 * the **tagged corpus**: generated from a raw, untagged corpus.
 * the **linguistic patterns**: learned automatically by cross-referencing the tagged corpus with your list of evaluation terms.
-
-
 
 ```python
 from TBXTools import Extractor
