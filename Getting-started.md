@@ -104,7 +104,7 @@ To improve our list candidate terms, we can make use of postprocessing methods s
 > For more information about other postprocessing methods, you may take a look at the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
 
 ## Regex exclusion
-Let's filter out some unwanted bigram candidates with the first method. Before that, let's inspect the top bigrams and their frequencies. We can do this by setting `n=2` and `verbose=True`:
+Let's filter out some unwanted **bigram** candidates with the first method. Before that, let's inspect the top **bigrams** and their frequencies. We can do this by setting `n=2` and `verbose=True`:
 
 ```python
 results.print_candidates(n=2, verbose=True)
@@ -173,10 +173,10 @@ adverse effects, 2, 33
 atypical antipsychotics, 2, 32
 ```
 
->Note that `regex_exclusion()` allows the use of any type of regular expression, not just simple strings. Regular expressions are very flexible and powerful. You can read more about the behaviour of this method and its modes in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
+>Note that `regex_exclusion()` allows the use of any type of regular expression, not just simple strings. Regular expressions are very flexible and powerful. You can read more about the behaviour of this method and its modes in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the [Tutorial](https://github.com/gon-zalo/TBXTools/wiki/Tutorial).
 
 ## Nested frequency normalization
-Now lets try the second method. Again, before that let's take a look at the top trigrams now, this time at the top 10 only by setting `limit=10`:
+Now lets try the second method. Again, before that let's take a look at the top **trigrams** now, this time at the top 10 only by setting `limit=10`:
 
 ```python
 results.print_candidates(limit=10, n=3, verbose=True)
@@ -197,7 +197,7 @@ risk of suicide, 3, 15
 cognitive behavioral therapy, 3, 15
 ```
 
-The list of bigrams shown earlier contained the candidates *major depressive* and *depressive disorder* and now we can see the trigrams list contains *major depressive disorder*. That is, both bigrams appear inside the trigram. By using `nest_normalization()` the frequency of the shorter terms will be reduced. We will also set a `percent` of 40.
+The list of **bigrams** shown earlier in the previous section contained the candidates *major depressive* and *depressive disorder* and now we can see the **trigrams** list contains *major depressive disorder*. That is, both **bigrams** appear inside the **trigram**. By using `nest_normalization()` the frequency of the shorter terms will be reduced. We will also set a `percent` of 40.
 
 ```python
 results.nest_normalization(percent=40)
@@ -237,7 +237,7 @@ cognitive behavioral therapy, 3, 15
 ```
 We can see both *depressive disorder* and *major depressive* disappeared from the top 10 bigrams, since their saw their respective frequencies reduced.
 
->For more information about the behaviour of `nest_normalization()` and the argument `percent` you can read the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
+>For more information about the behaviour of `nest_normalization()` and the argument `percent` you can read the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the [Tutorial](https://github.com/gon-zalo/TBXTools/wiki/Tutorial).
 
 # Saving candidate terms
 
@@ -265,4 +265,4 @@ Once we have finished postprocessing, we may save the list of candidates to disk
 |alcohol dependence|2|frequency|36|
 |adverse effects|2|frequency|33|
 
-> Results can be saved in multiple configurations. For more information, check the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the Tutorial.
+> Results can be saved in multiple configurations. For more information, check the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section in the [Tutorial](https://github.com/gon-zalo/TBXTools/wiki/Tutorial).

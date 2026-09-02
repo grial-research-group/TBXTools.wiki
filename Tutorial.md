@@ -1,8 +1,18 @@
 This tutorial showcases in detail all the functionalities implemented in `TBXTools`. For a short introduction you can check [Getting started](https://github.com/gon-zalo/TBXTools/wiki/Getting-started).
 
-The tutorial is divided in four sections, each for one of the classes that users need to interact with, and a *Datasets* section that goes over the `datasets` module. The `Extractor` and `Methodology` classes go hand in hand, whereas `Results` handles the postprocessing of candidate terms once the extraction has been executed.
+The tutorial is divided in four sections, each for one of the classes that users need to interact with, and a *Datasets* section that goes over the `datasets` module. The `Extractor` and `Methodology` classes go hand in hand, whereas `Results` handles the postprocessing of candidate terms once the extraction has been executed. We recommend users read it in the intended order the first time, although it also serves as documentation for future reference.
 
-**Code example using the statistical methodology class:**
+**Table of contents:**
+
+1. [Extractor](https://github.com/gon-zalo/TBXTools/wiki/Extractor)
+2. [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology)
+    - [Statistical](https://github.com/gon-zalo/TBXTools/wiki/Methodology#statistical-terminology-extraction)
+    - [Linguistic](https://github.com/gon-zalo/TBXTools/wiki/Methodology#linguistic-terminology-extraction)
+    - [BERT-based](https://github.com/gon-zalo/TBXTools/wiki/Methodology#bert-based-extraction)
+3. [Results](https://github.com/gon-zalo/TBXTools/wiki/Results)
+4. [Datasets](https://github.com/gon-zalo/TBXTools/wiki/Datasets)
+
+<!-- **Code example using the statistical methodology class:**
 ```python
 from TBXTools import Extractor
 from TBXTools.methodology import StatisticalMethodology
@@ -17,17 +27,8 @@ extractor = Extractor(
 )
 
 results = extractor.extract()
-```
+``` -->
 
-**Table of contents:**
-
-- [Extractor](https://github.com/gon-zalo/TBXTools/wiki/Extractor)
-- [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology)
-    - [Statistical](https://github.com/gon-zalo/TBXTools/wiki/Methodology#statistical-terminology-extraction)
-    - [Linguistic](https://github.com/gon-zalo/TBXTools/wiki/Methodology#linguistic-terminology-extraction)
-    - [BERT-based](https://github.com/gon-zalo/TBXTools/wiki/Methodology#bert-based-extraction)
-- [Results](https://github.com/gon-zalo/TBXTools/wiki/Results)
-- [Datasets](https://github.com/gon-zalo/TBXTools/wiki/Datasets)
 
 ---
 
