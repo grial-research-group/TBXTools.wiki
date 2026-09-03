@@ -1,4 +1,4 @@
-* <font size="4">**[[Home]]**</font>
+* <font size="7">**[[Home]]**</font>
 * ### [[How to install|How-to-install]]
 * ### [[Getting started|Getting-started]]
 
