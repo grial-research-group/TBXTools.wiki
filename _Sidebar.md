@@ -1,6 +1,8 @@
-* <font size="7">**[[Home]]**</font>
-* ### [[How to install|How-to-install]]
-* ### [[Getting started|Getting-started]]
+<h4>
+  • <a href="Home">Home</a><br>
+  • <a href="How-to-install">How to install</a><br>
+  • <a href="Getting-started">Getting started</a>
+</h4>
 
 ---
 
