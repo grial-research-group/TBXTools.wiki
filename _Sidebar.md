@@ -1,9 +1,7 @@
-**[[Home]]**  
-**[[How to install|How-to-install]]**  
-**[[Getting started|Getting-started]]**  
-
+### **[[Home]]**  
+### **[[How to install|How-to-install]]**  
+### **[[Getting started|Getting-started]]**  
 ---
-
 ### **[[Tutorial]]**
   * [[Extractor]]
   * [[Methodology]]
