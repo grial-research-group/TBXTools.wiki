@@ -1,4 +1,4 @@
-The `datasets` module implemented in the tool supports functions to load human-annotated datasets for ATE to quickly evaluate the implementation of, specially, BERT-based models. These datasets are packaged with the tool in JSONL, and are loaded using `pandas`. These datasets are ready to be used with the tool for training, validating, and evaluating (specially) BERT-based models, although they might prove useful to test other methodologies and postprocessing methods.
+The `datasets` module implemented in the tool supports functions to load human-annotated datasets for ATE. These datasets are packaged with the tool in JSONL, and are loaded using `pandas`. They are ready to be used by the tool for training, validating, and evaluating (specially) BERT-based models, although they might prove useful to test other methodologies, postprocessing methods, and the like.
 
 Each dataset contains three attributes:
 

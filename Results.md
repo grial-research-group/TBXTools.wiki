@@ -38,13 +38,42 @@ The method `print_candidates()` displays in the terminal a formatted list of the
 **Parameters**:
 
 * `limit`: The maximus number of terms to display. Default is 20.
-* `n`: Filters candidates to a specific $n$-gram length.
+* `n`: Filters candidates to a specific $n$-gram length. Defaults to `None`.
 * `verbose`: When set to `True`, includes $n$-gram length and frequency statistics in the output. Default to `False`.
 
+The default configuration:
 ```python
-results.print_candidates(limit=20, n=2, verbose=True)
+results.print_candidates()
 ```
+Output:
+```
+Top 20 candidate terms:
+bipolar disorder
+mental health
+united states
+mental disorders
+new york
+mental illness
+golden rule
+mental disorder
+major depressive
+alcohol use
+nervous system
+depressive disorder
+people with bipolar
+major depression
+jacques lacan
+major depressive disorder
+bipolar i disorder
+insanity defense
+wernicke's aphasia
+university press
+```
+Modifying the default behaviour:
 
+```python
+results.print_candidates(limit=10, n=2, verbose=True)
+```
 Output:
 ```
 Top 20 candidate terms (n = 2):
@@ -59,16 +88,6 @@ golden rule, 2, 83
 mental disorder, 2, 76
 major depressive, 2, 64
 alcohol use, 2, 63
-nervous system, 2, 54
-depressive disorder, 2, 54
-major depression, 2, 43
-jacques lacan, 2, 40
-insanity defense, 2, 38
-wernicke's aphasia, 2, 37
-university press, 2, 37
-et al, 2, 36
-alcoholics anonymous, 2, 36
-depressive episodes, 2, 36
 ```
 
 # Postprocessing candidate terms
