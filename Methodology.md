@@ -1,4 +1,4 @@
-In the previous section, ([Extractor](#https://github.com/gon-zalo/TBXTools/wiki/Extractor)), we introduced the `Extractor` class. Users need to pass a `Methodology` class to the `methodology` argument of the `Extractor`, which can be imported from the `methodology` argument of the tool:
+In the previous section, ([Extractor](#https://github.com/grial-research-group/TBXTools/wiki/Extractor)), we introduced the `Extractor` class. Users need to pass a `Methodology` class to the `methodology` argument of the `Extractor`, which can be imported from the `methodology` argument of the tool:
 
 ```python
 from TBXTools.methodology import StatisticalMethodology
@@ -102,7 +102,7 @@ extractor = Extractor(
 results = extractor.extract()
 ```
 
-Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
+Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/grial-research-group/TBXTools/wiki/Results) section.
 
 # Linguistic Terminology Extraction
 
@@ -290,11 +290,11 @@ extractor = Extractor(
 results = extractor.extract()
 ```
 
-Once both classes have been configured, we may run the extraction. Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
+Once both classes have been configured, we may run the extraction. Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/grial-research-group/TBXTools/wiki/Results) section.
 
 # BERT-based extraction
 
-This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. To make use of everything related to BERT models you first need to install the necessary dependencies (this is explained in [How to install](https://github.com/gon-zalo/TBXTools/wiki/How-to-install)).
+This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. To make use of everything related to BERT models you first need to install the necessary dependencies (this is explained in [How to install](https://github.com/grial-research-group/TBXTools/wiki/How-to-install)).
 
 To use this methodology, we first need a fine-tuned model on terminology extraction using BIO labels. For this, we will only need:
 - A list of external terms.
@@ -411,8 +411,8 @@ results = extractor.extract()
 
 <!-- need to show examples of the extraction here -->
 
-Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/gon-zalo/TBXTools/wiki/Results) section.
+Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/grial-research-group/TBXTools/wiki/Results) section.
 
 ---
 
-Next section: [Results](https://github.com/gon-zalo/TBXTools/wiki/Results)
+Next section: [Results](https://github.com/grial-research-group/TBXTools/wiki/Results)

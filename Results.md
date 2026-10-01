@@ -311,7 +311,7 @@ For an more in-depth description of TSR, you can also read [this paper](https://
 
 **Parameters**
 
-* `tsr_terms`: path to a plain text file or a Python list of strings (e.g., `["bipolar disorder", "mental health"]`). In our case, we will pass the [TSR terms](https://github.com/gon-zalo/TBXTools/wiki/Tutorial#data) available in our repository.
+* `tsr_terms`: path to a plain text file or a Python list of strings (e.g., `["bipolar disorder", "mental health"]`). In our case, we will pass the [TSR terms](https://github.com/grial-research-group/TBXTools/wiki/Tutorial#data) available in our repository.
 
 * `mode`: the filtering strategy (`strict`, `flexible`, or `combined`). Default is `strict`.
 

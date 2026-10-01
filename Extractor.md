@@ -8,7 +8,7 @@ It needs to be initialized with at least four arguments:
 
 - `project_name`: the path to the database where everything will be saved.
     - A SQLite database is implemented primarily to be able to work with big corpora. This is also useful because, once the extraction has been done, the results (among other things) are saved to the database. This allows users to easily access results from past extractions without having to run them again. Projects can also be easily shared just by sharing the .sqlite file.
-- `methodology`: this argument takes a `Methodology` object, i.e., statistical, linguistic or BERT-based. This is explained in detail in the [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology) section.
+- `methodology`: this argument takes a `Methodology` object, i.e., statistical, linguistic or BERT-based. This is explained in detail in the [Methodology](https://github.com/grial-research-group/TBXTools/wiki/Methodology) section.
 - `corpus`: the text corpus used as the source for terminology extraction. A list of corpora can also be passed, e.g. `corpora = ["corpus1.txt", "corpus2.txt"]`.
 - `language`: the language of the corpus. This argument accepts language names (`English`, `Catalan`) or ISO codes (`en`, `eng`, `ca`, `cat`).
 
@@ -35,4 +35,4 @@ The available methods of the class are:
 
 ---
 
-Next section: [Methodology](https://github.com/gon-zalo/TBXTools/wiki/Methodology)
+Next section: [Methodology](https://github.com/grial-research-group/TBXTools/wiki/Methodology)
