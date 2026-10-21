@@ -361,7 +361,7 @@ Annotating segments with BIO labels: 100%|██████████| 8819/8
 1067 segments without terms.
 ```
 
-Once the annotation process is done, we can see some information relative to our data. In this case we obtained 9121 segments with terms, which is the important part. Now we can look for a BERT-based model in Hugging Face. For this tutorial, we will be using the original `bert-base-uncased`, which has good performance in English.
+Once the annotation process is done, we can see some relevant information relative to our data. In this case we obtained 7752 segments with terms, which is the important part. Now we can look for a BERT-based model in Hugging Face. For this tutorial, we will be using the original `bert-base-uncased`, which has good performance in English.
 
 > Note that we are showcasing the process in two steps. If you are following the same process, now you have to remove the `annotate()` line so that it does not run. If you do not, the tool will raise an error to inform you and the data will not be lost. 
 
@@ -370,7 +370,7 @@ The `train()` method accepts several arguments:
 - `save_as`: path of the model to save to disk. If we intend to save our fine-tuned model for further term extraction, we need to use this argument.
 - `split`: if True, it will evaluate model performance using a 20% validation split of the data. Defaults to `False`.
 - `expand_labels`: if True, assigns B labels to all the subwords of the first word and I to the remaining words/subwords, instead of assigning B only to the first subword token of the term. Defaults to `False` because we found better performance this way.
-- `only_segments_with_terms`: if True, it will only use in training the segments that contain terms. In our case it would use the 9121 segments with terms of our data and ignore the ones without. It defaults to `True`.
+- `only_segments_with_terms`: if True, it will only use in training the segments that contain terms. In our case it would use the 7752 segments with terms of our data and ignore the ones without. It defaults to `True`.
 - `sample`: number of sentences to randomly sample out of the annotated data. Similar to the one in `annotate()`, but this one samples the already annotated data. Useful when we have a huge number of segments with terms and we want to test on a smaller sample of data.
 
 It also accepts some important learning arguments, like the ones in `transformers`: learning rate (`lr`), batch size (`batch_size`), weight_decay (`weight_decay`), epochs (`epochs`), warmup ratio (`warmup_ratio`) and gradient accumulation (`gradient_accumulation`). For this example we are keeping the default arguments, except `split`. We are also saving it, in order to extract terms later on.
