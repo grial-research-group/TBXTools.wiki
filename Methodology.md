@@ -296,18 +296,28 @@ Once both classes have been configured, we may run the extraction. Once the extr
 
 This methodology models automatic terminology extraction as a token-level sequence labeling task using BIO tagging. A pre-trained BERT-based model is fine-tuned on an automatically annotated corpus to predict terms. To make use of everything related to BERT models you first need to install the necessary dependencies (this is explained in [How to install](https://github.com/grial-research-group/TBXTools/wiki/How-to-install)).
 
-To use this methodology, we first need a fine-tuned model on terminology extraction using BIO labels. For this, we will only need:
-- A list of external terms.
-- A corpus.  
+To use this methodology, we first need a fine-tuned model on terminology extraction using BIO labels. For this, we may use an already annotated corpus but we can also automatically anotate one with the tool. To annotate one with TBXTools we only need a list of external terms.
 
-First, the tool will lemmatize the corpus and the list of terms. Afterwards it will annotate the corpus by matching terms from the given list, that is, if a term from the list appears in the corpus, it will be labelled. Note that the lemmatized data is not used to train the model, only to generate the training labels. Once we run the training process, the labels are aligned to the raw corpus.
+First, the tool will lemmatize the corpus and the list of terms. Afterwards, it will annotate the corpus by matching terms from the given list, that is, if a term from the list appears in the corpus, it will be labelled. Note that the lemmatized data is not used to train the model, only to generate the training labels. Once we run the training process, the labels are aligned to the raw corpus.
 
 ## Implementation in `TBXTools`
 
 We have implemented this extraction methodology in the `BertMethodology` class from the `methodology` module. To fine-tune a model, we have to use the `BertTrainer` class from the `trainer` module, which we will do first.
 
-### Annotation and training
-This process can be done in one go, calling `annotate()` (to annotate the data) and `train()` (to fine-tune the model) at the same time in the same script. However, it can be done separately, since, once the data is annotated, it is saved into the database and can be accessed at any moment if we maintain the same `project_name`. This is useful for many reasons. If we intend to test different models on the same data, we do not need to annotate it repeatedly, saving precious time. In the following code snippets a two step process will be shown, for simplicity of presentation.
+### Using a raw corpus
+The corpus we are using is not annotated, however the next section covers how to use an annotated corpus. 
+
+**Annotation and training**  
+This process can be done in one go, calling `annotate()` (to annotate the data) and `train()` (to fine-tune the model) at the same time in the same script. However, it can be done separately, since, once the data is annotated, it is saved into the database and can be accessed at any moment if we maintain the same `project_name`. This is useful for many reasons: if we intend to test different models on the same data, we do not need to annotate it repeatedly, saving precious time. In the following code snippets a two step process will be shown, for simplicity of presentation.
+
+We will be using a function to split our data in train (0.85) and test (0.15). This function returns an object with which we can access each split through its attributes.
+
+```python
+from TBXTools.utils import train_test_split
+
+corpus = train_test_split("wikipedia-mental-health.txt")
+# We can access each split with corpus.train and corpus.test
+```
 
 First we import and initialize the `BertTrainer` object. This object is similar to the `Extractor` object, in that we need to pass to it similar arguments.
 
@@ -324,10 +334,10 @@ from TBXTools.trainer import BertTrainer
 
 trainer = BertTrainer(
     project_name="wiki-bert-train",
-    corpus="wikipedia-mental-health.txt",
+    corpus=corpus.train,
     language="en",
-    external_terms="wiki-terms-medicine.txt"
-    )
+    external_terms="wiki-terms-medicine.txt",
+)
 
 trainer.annotate()
 ```
@@ -336,17 +346,19 @@ Output:
 ```
 Creating project: wiki-bert-train.sqlite
 Loading data to database
-Corpus loaded
+Segments loaded
+Stopwords loaded
+Inner stopwords loaded
 External terms loaded from file
 Running annotation
 
-Tokenizing and lemmatizing segments: 100%|███████████████████████████████████████| 10375/10375 [00:47<00:00, 220.59it/s]
-Lemmatizing and annotating external terms: 100%|█████████████████████████████████| 66503/66503 [01:46<00:00, 621.85it/s]
-Annotating segments with BIO labels: 100%|████████████████████████████████████████| 10375/10375 [19:58<00:00,  8.66it/s]
+Tokenizing and lemmatizing segments: 100%|██████████| 8819/8819 [00:41<00:00, 214.58it/s]
+Lemmatizing and annotating external terms: 100%|██████████| 66503/66503 [01:47<00:00, 619.27it/s]
+Annotating segments with BIO labels: 100%|██████████| 8819/8819 [19:30<00:00,  7.54it/s]
 
-10375 total segments annotated and saved to database.
-9121 segments with terms.
-1254 segments without terms.
+8819 total segments annotated and saved to database.
+7752 segments with terms.
+1067 segments without terms.
 ```
 
 Once the annotation process is done, we can see some information relative to our data. In this case we obtained 9121 segments with terms, which is the important part. Now we can look for a BERT-based model in Hugging Face. For this tutorial, we will be using the original `bert-base-uncased`, which has good performance in English.
@@ -370,7 +382,7 @@ trainer.train(model=model, save_as="tutorial-model", split=True)
 
 >If no training arguments are passed, the tool will set some sensible defaults: `lr=5-e05`, `batch_size=16`, `weight_decay=0.01`, `epochs=3`, `warmup_ratio=0.0` and `gradient_accumulation=1`.
 
-### Fine-tuning results
+#### Fine-tuning results
 Running `train()` produces the following output. Note that we have filtered out some background library logs to keep things easy to read.
 
 ```
@@ -381,18 +393,20 @@ Initializing model:  google-bert/bert-base-uncased
 
 Fetching data from database
 
-Splitting training data into train (0.8) and eval (0.2)
+Splitting training data into train (0.85) and val (0.15)
+Train segments: 6589 - Val segments: 1163
 Fine-tuning model
-Parameters: lr = 5e-05, batch size = 16, weight decay = 0.01, warmup ratio = 0.0, epochs = 3
+Parameters: lr = 5e-05, batch size = 16, weight decay = 0.01, warmup ratio = 0.1, epochs = 3
 
-{'eval_loss': '0.8729', 'eval_precision': '0.7038', 'eval_recall': '0.7344', 'eval_f1': '0.7188', 'eval_runtime': '4.002', 'eval_samples_per_second': '456', 'eval_steps_per_second': '14.49', 'epoch': '1'}
+{'eval_loss': '1.038', 'eval_precision': '0.4556', 'eval_recall': '0.6852', 'eval_f1': '0.5473', 'eval_runtime': '2.668', 'eval_samples_per_second': '435.9', 'eval_steps_per_second': '13.87', 'epoch': '1'}
 
 Model saved as 'tutorial-model'
 ```
 
-Even though the default training epochs parameter is 3, we are only showing metrics of the first one, since it is the best result and the best result is always the one that is saved to disk. We can see precision (0.70) and recall (0.73) are well balanced and the F1-score is pretty good (0.72). However, we now need to see the terms that the model extracts.
+Even though the default training epochs parameter is 3, we are only showing metrics of the first one, since it is the best result and the best result is always the one that is saved to disk. We can see recall (0.69) is higher than precision (0.46) and the F1-score is not to bad (0.55). However, we now need to inspect the terms that the model extracts.
+We should also keep it mind we are fine-tuning and evaluating the model on an automatically annotated Wikipedia corpus, we should expect better results using better data.
 
-### Extraction
+#### Extraction
 Once our model has been fine-tuned, we can run the extraction. The workflow is the same as the other two methodologies, although this time we will be using the `BertMethodology` class.
 ```python
 from TBXTools import Extractor
@@ -401,17 +415,65 @@ from TBXTools.methodology import BertMethodology
 methodology = BertMethodology(model="tutorial-model")
 
 extractor = Extractor(
-    project_name="bert-test-example",
+    project_name="wiki-bert-test",
     methodology=methodology,
-    corpus="example-eval-corpus.txt",
-    language="english")
+    corpus=corpus.test,
+    language="en",
+)
 
 results = extractor.extract()
 ```
+Output:
+```
+Creating project: wiki-bert-test.sqlite
+Loading data to database
+Segments loaded
+Stopwords loaded
+Inner stopwords loaded
 
-<!-- need to show examples of the extraction here -->
+BertMethodology initialized
+Running term extraction
 
-Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/grial-research-group/TBXTools/wiki/Results) section.
+Initializing model:  tutorial-model
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11115.10it/s]
+Tokenizing segments: 100%|██████████| 1556/1556 [00:07<00:00, 209.24it/s]
+
+Predicting terms
+Term extraction finished
+```
+
+The extracted candidate terms are the following (filtered afterwards to only include n=2 and n=3, just like in previous methodologies):
+
+```
+bipolar disorder	2	count	40
+mental illness	2	count	16
+mental health	2	count	14
+mental disorder	2	count	12
+personality disorders	2	count	7
+adverse effects	2	count	6
+mental disorders	2	count	6
+nervous system	2	count	5
+alcohol use disorder	3	count	5
+alcohol dependence	2	count	4
+general population	2	count	4
+antipsychotic drugs	2	count	4
+alcohol misuse	2	count	3
+substance abuse	2	count	3
+depressive disorder	2	count	3
+mental impairment	2	count	3
+mental health services	3	count	2
+mental health conditions	3	count	2
+nursing homes	2	count	2
+substance use disorders	3	count	2
+borderline personality disorder	3	count	2
+weight gain	2	count	2
+```
+
+Once the extraction process is complete, the resulting candidates are stored inside a `Results` object returned by the `extract()` method. On this `Results` object, we can execute several inspection and filtering methods, detailed in the [Results](https://github.com/grial-research-group/TBXTools/wiki/Results) section. There are also two specific methods that can be used with this methodology: `evaluate()` and `false_positives()`. These methods are used to compare the predictions against an already annotated dataset.
+
+<!-- ### Using an annotated corpus
+
+wip -->
 
 ---
 
