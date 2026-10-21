@@ -1,4 +1,4 @@
-In the previous section, ([Extractor](#https://github.com/grial-research-group/TBXTools/wiki/Extractor)), we introduced the `Extractor` class. Users need to pass a `Methodology` class to the `methodology` argument of the `Extractor`, which can be imported from the `methodology` argument of the tool:
+In the previous section, ([Extractor](https://github.com/grial-research-group/TBXTools/wiki/Extractor)), we introduced the `Extractor` class. Users need to pass a `Methodology` class to the `methodology` argument of the `Extractor`, which can be imported from the `methodology` argument of the tool:
 
 ```python
 from TBXTools.methodology import StatisticalMethodology
