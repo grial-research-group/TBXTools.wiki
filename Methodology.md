@@ -15,7 +15,7 @@ Now we can pass it to our `extractor` and run the extraction:
 ```python
 extractor = Extractor(
     project_name="wiki",
-    methodology=methodology
+    methodology=methodology,
     corpus="wikipedia-mental-health.txt",
     language="en"
 )
